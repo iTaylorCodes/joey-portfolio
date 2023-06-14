@@ -1,0 +1,24 @@
+.navbar {
+  .nav-item-list {
+    overflow-x: auto;
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    @include hide-scrollbar;
+    .nav-item {
+      padding: $spacing-md $spacing-sm;
+      background-color: white;
+      .nav-link {
+        color: $primary-color;
+      }
+      &:not(.active) {
+        background-color: $primary-color;
+        .nav-link {
+          color: white;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}

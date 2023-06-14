@@ -1,0 +1,13 @@
+// Mixins
+@import './mixins.scss';
+@import './variables.scss';
+
+// Components
+@import '../components/Navbar/_Navbar.scss';
+
+// Global Styles
+html {
+  body {
+    margin: 0 auto;
+  }
+}
