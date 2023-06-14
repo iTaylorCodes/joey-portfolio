@@ -1,7 +1,8 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+import Link from 'next/link'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -11,22 +12,42 @@ const navigation = [
 ]
 
 export default function Navbar() {
+  useEffect(() => {
+    const navbar = document.getElementById('navbar')
+    const body = document.body
+
+    const addStickyClass = () => {
+      if (navbar) {
+        let sticky = navbar.offsetTop
+        if (window.scrollY > sticky) {
+          body.classList.add('nav-sticky')
+        } else {
+          body.classList.remove('nav-sticky')
+        }
+      }
+    }
+
+    window.addEventListener('scroll', addStickyClass)
+    return () => {
+      window.removeEventListener('scroll', addStickyClass)
+    }
+  }, [])
+
   return (
-    <nav className='navbar'>
-      <ul className='nav-item-list'>
+    <nav id='navbar'>
+      <div className='nav-item-list'>
         {navigation.map((item) => (
-          <li
+          <Link
+            href={item.href}
             className={`nav-item ${
               usePathname() === item.href ? 'active' : ''
             }`}
             key={item.name}
           >
-            <Link href={item.href} className='nav-link'>
-              {item.name}
-            </Link>
-          </li>
+            {item.name}
+          </Link>
         ))}
-      </ul>
+      </div>
     </nav>
   )
 }
