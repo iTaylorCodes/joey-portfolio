@@ -5,5 +5,87 @@ body.nav-sticky {
 }
 
 .page {
-  height: 100vh;
+  background-color: $secondary-color;
+  .header-image {
+    width: 100%;
+    height: auto;
+    img {
+      max-width: 100%;
+    }
+  }
+  .content {
+    padding: $spacing-md;
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xxxlg;
+    }
+  }
+}
+
+.homepage {
+  .intro {
+    padding: 0 0 $spacing-xlg;
+    .intro-title {
+      display: inline;
+      margin: 0 10px 0 0;
+      font-size: 39px;
+      font-weight: 700;
+      line-height: 45px;
+    }
+    .intro-description {
+      display: inline;
+      margin: 0;
+      color: #7d7d7d;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 42px;
+    }
+  }
+}
+
+.about-page {
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    justify-content: space-between;
+    .contact-link {
+      color: $descript-text;
+      font-size: 21px;
+      line-height: 24px;
+      text-decoration: none;
+    }
+  }
+
+  .about-section {
+    padding: $spacing-md 0;
+    .about-emoji {
+      font-size: 48px;
+      margin: 0 10px 0 0;
+    }
+    .about-description {
+      display: inline;
+      font-size: 27px;
+      line-height: 32px;
+      .currently {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .chat-section {
+    .chat-label {
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 35px;
+      margin: 0;
+      padding: 0 0 $spacing-xxlg;
+    }
+    .hobbies {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xlg;
+    }
+  }
 }

@@ -3,7 +3,9 @@
 @import './variables.scss';
 
 // Components
+@import '../components/Hobby/_Hobby.scss';
 @import '../components/Navbar/_Navbar.scss';
+@import '../components/ProjectOverview/_ProjectOverview.scss';
 
 // Pages
 @import './pages.scss';

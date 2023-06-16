@@ -13,6 +13,8 @@ body.nav-sticky {
     display: flex;
     @include hide-scrollbar;
     .nav-item {
+      font-size: 19px;
+      line-height: 20px;
       padding: $spacing-md $spacing-sm;
       background-color: white;
       color: $primary-color;

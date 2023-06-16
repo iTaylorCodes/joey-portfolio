@@ -2,16 +2,10 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
+import { MenuType } from '@/types/menu'
 import Link from 'next/link'
 
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Design', href: '/design' },
-  { name: 'Teaching', href: '/teaching' },
-]
-
-export default function Navbar() {
+export default async function Navbar({ nav }: { nav: MenuType }) {
   useEffect(() => {
     const navbar = document.getElementById('navbar')
     const body = document.body
@@ -36,15 +30,14 @@ export default function Navbar() {
   return (
     <nav id='navbar'>
       <div className='nav-item-list'>
-        {navigation.map((item) => (
+        {nav.items.data.map(({ attributes: item }) => (
           <Link
-            href={item.href}
-            className={`nav-item ${
-              usePathname() === item.href ? 'active' : ''
-            }`}
-            key={item.name}
+            href={item.url}
+            className={`nav-item ${usePathname() === item.url ? 'active' : ''}`}
+            target={item.target ?? '_self'}
+            key={item.title}
           >
-            {item.name}
+            {item.title}
           </Link>
         ))}
       </div>

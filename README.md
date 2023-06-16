@@ -1,4 +1,4 @@
-# UI UX Designer Portfolio Site
+# UI/UX Designer Portfolio Site
 
 This is a portfolio site for the UI/UX Designer, Joey Taylor.
 
@@ -26,11 +26,13 @@ To get started, you will need to:
 
 `$ cd joey-portfolio`
 
-### 3. Install the dependencies
+### 3. Copy `.env.example` file into `.env.local` and add necessary env variables
+
+### 4. Install the dependencies
 
 `$ npm install`
 
-### 4. Run the development server
+### 5. Run the development server
 
 `$ npm run dev`
 
