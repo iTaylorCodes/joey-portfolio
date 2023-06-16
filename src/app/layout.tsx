@@ -10,7 +10,7 @@ const inter = Roboto({
 
 export const metadata = {
   title: 'Joey Taylor',
-  description: 'Portfolio for Joey Taylor, UI/UX Designer.',
+  description: 'Portfolio for UI/UX Designer, Joey Taylor.',
 }
 
 export default async function RootLayout({

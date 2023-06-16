@@ -1,5 +1,6 @@
 import { ImageType } from '@/types/image'
 import { ProjectType } from '@/types/project'
+import Image from 'next/image'
 import ProjectOverview from '@/components/ProjectOverview/ProjectOverview'
 
 type TeachingPage = {
@@ -25,7 +26,7 @@ export default async function TeachingPage() {
     <main className='teaching-page page'>
       {teachingPageData.header_image.data && (
         <div className='header-image'>
-          <img
+          <Image
             src={
               process.env.DB_HOST +
               teachingPageData.header_image.data.attributes.url
@@ -34,6 +35,7 @@ export default async function TeachingPage() {
               teachingPageData.header_image.data.attributes.alternativeText ??
               ''
             }
+            fill
           />
         </div>
       )}

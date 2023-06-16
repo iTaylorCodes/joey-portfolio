@@ -5,13 +5,17 @@ body.nav-sticky {
 }
 
 .page {
-  background-color: $secondary-color;
-  .header-image {
-    width: 100%;
-    height: auto;
-    img {
-      max-width: 100%;
-    }
+  transition: 0.5s margin;
+  @media screen and (min-width: 650px) {
+    margin: 0 100px;
+  }
+  @media screen and (min-width: 1000px) {
+    margin: 0 200px;
+  }
+  .header-image-container {
+    position: relative;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
   }
   .content {
     padding: $spacing-md;
@@ -25,21 +29,36 @@ body.nav-sticky {
 
 .homepage {
   .intro {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
     padding: 0 0 $spacing-xlg;
-    .intro-title {
-      display: inline;
-      margin: 0 10px 0 0;
-      font-size: 39px;
-      font-weight: 700;
-      line-height: 45px;
+    @media screen and (min-width: 775px) {
+      flex-direction: row;
+      align-items: center;
+      .header-image-container {
+        width: 50%;
+      }
+      .intro-text {
+        width: 50%;
+      }
     }
-    .intro-description {
-      display: inline;
-      margin: 0;
-      color: #7d7d7d;
-      font-size: 36px;
-      font-weight: 400;
-      line-height: 42px;
+    .intro-text {
+      .intro-title {
+        display: inline;
+        margin: 0 10px 0 0;
+        font-size: 39px;
+        font-weight: 700;
+        line-height: 45px;
+      }
+      .intro-description {
+        display: inline;
+        margin: 0;
+        color: #7d7d7d;
+        font-size: 36px;
+        font-weight: 400;
+        line-height: 42px;
+      }
     }
   }
 }

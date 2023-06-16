@@ -1,6 +1,7 @@
 import { ImageType } from '@/types/image'
 import { LinkType } from '@/types/link'
 import { HobbyType } from '@/types/hobby'
+import Image from 'next/image'
 import Hobby from '@/components/Hobby/Hobby'
 
 type AboutPage = {
@@ -28,8 +29,8 @@ export default async function AboutPage() {
   return (
     <main className='about-page page'>
       {aboutPageData.header_image.data && (
-        <div className='header-image'>
-          <img
+        <div className='header-image-container'>
+          <Image
             src={
               process.env.DB_HOST +
               aboutPageData.header_image.data.attributes.url
@@ -37,6 +38,7 @@ export default async function AboutPage() {
             alt={
               aboutPageData.header_image.data.attributes.alternativeText ?? ''
             }
+            fill
           />
         </div>
       )}

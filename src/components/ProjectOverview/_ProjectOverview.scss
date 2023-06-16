@@ -12,9 +12,9 @@
       line-height: 42px;
       color: $descript-text;
     }
-    .project-image {
-      width: 100%;
-      height: auto;
+    .project-image-container {
+      position: relative;
+      max-width: 100%;
       aspect-ratio: 16 / 9;
     }
   }
@@ -33,6 +33,10 @@
       line-height: 42px;
       font-weight: 600;
       margin: 0;
+      .project-link {
+        color: black;
+        text-decoration-color: $action-decoration-color;
+      }
     }
     .project-description {
       font-size: 31px;

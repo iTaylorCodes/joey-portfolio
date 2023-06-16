@@ -1,5 +1,6 @@
 import { ImageType } from '@/types/image'
 import { ProjectType } from '@/types/project'
+import Image from 'next/image'
 import ProjectOverview from '@/components/ProjectOverview/ProjectOverview'
 
 type Homepage = {
@@ -25,24 +26,27 @@ export default async function Home() {
 
   return (
     <main className='homepage page'>
-      {homepageData.header_image.data && (
-        <div className='header-image'>
-          <img
-            src={
-              process.env.DB_HOST +
-              homepageData.header_image.data.attributes.url
-            }
-            alt={
-              homepageData.header_image.data.attributes.alternativeText ?? ''
-            }
-          />
-        </div>
-      )}
-
       <div className='content'>
         <div className='intro'>
-          <h1 className='intro-title'>{homepageData.your_name}</h1>
-          <p className='intro-description'>{homepageData.bio}</p>
+          {homepageData.header_image.data && (
+            <div className='header-image-container'>
+              <Image
+                src={
+                  process.env.DB_HOST +
+                  homepageData.header_image.data.attributes.url
+                }
+                alt={
+                  homepageData.header_image.data.attributes.alternativeText ??
+                  ''
+                }
+                fill
+              />
+            </div>
+          )}
+          <div className='intro-text'>
+            <h1 className='intro-title'>{homepageData.your_name}</h1>
+            <p className='intro-description'>{homepageData.bio}</p>
+          </div>
         </div>
 
         <div className='projects'>
