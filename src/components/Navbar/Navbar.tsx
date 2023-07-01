@@ -6,6 +6,8 @@ import { MenuType } from '@/types/menu'
 import Link from 'next/link'
 
 export default async function Navbar({ nav }: { nav: MenuType }) {
+  const path = usePathname()
+
   useEffect(() => {
     const navbar = document.getElementById('navbar')
     const body = document.body
@@ -33,7 +35,7 @@ export default async function Navbar({ nav }: { nav: MenuType }) {
         {nav.items.data.map(({ attributes: item }) => (
           <Link
             href={item.url}
-            className={`nav-item ${usePathname() === item.url ? 'active' : ''}`}
+            className={`nav-item ${path === item.url ? 'active' : ''}`}
             target={item.target ?? '_self'}
             key={item.title}
           >

@@ -57,8 +57,8 @@ export default async function AboutPage() {
         <div className='about-section'>
           <label className='about-emoji'>{aboutPageData.about_me_emoji}</label>
           <p className='about-description'>
-            I'm currently a{' '}
-            <span className='currently'>{aboutPageData.im_currently_a}</span>
+            I&apos;m currently a
+            <span className='currently'>{` ${aboutPageData.im_currently_a}`}</span>
           </p>
         </div>
 
