@@ -15,7 +15,7 @@ const Footer = () => {
 
   return (
     <div className={styles.footer}>
-      <h2>Let's Connect!</h2>
+      <h2>Let&apos;s Connect!</h2>
       <div className={styles.icons}>
         {Object.keys(designer.contact).map((method, index) => (
           <ContactLink
