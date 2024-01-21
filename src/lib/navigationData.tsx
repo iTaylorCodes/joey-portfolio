@@ -10,3 +10,9 @@ export const navigationData: NavData = {
   'About Me': '/about',
   'Contact Me': '/contact',
 }
+
+export const navigationDataSimplified: NavData = {
+  Projects: '/',
+  About: '/about',
+  Contact: '/contact',
+}

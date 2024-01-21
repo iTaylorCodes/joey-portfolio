@@ -1,7 +1,6 @@
 import '@/styles/app.scss'
 
 import Navbar from '@/app/components/Navbar/Navbar'
-import { navigationData } from '@/lib/navigationData'
 import { designer } from '@/lib/designerData'
 import { Lato } from 'next/font/google'
 
@@ -20,12 +19,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const navData = navigationData
-
   return (
     <html lang='en'>
       <body className={lato.className}>
-        <Navbar navData={navData} designer={designer} />
+        <Navbar />
         {children}
       </body>
     </html>

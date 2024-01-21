@@ -7,6 +7,9 @@
   justify-content: center;
   flex-wrap: wrap;
   text-decoration: none;
+  @include for-xsm-devices {
+    gap: $spacing-xs;
+  }
 }
 
 .image-container {
@@ -14,18 +17,19 @@
   justify-content: center;
   align-items: center;
   background-color: $highlight-color-secondary;
-  border-radius: 11px;
-  width: 68px;
-  height: 68px;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
   @include for-lg-devices {
+    border-radius: 11px;
     width: 88px;
     height: 88px;
   }
 }
 
 .image {
-  width: 64px;
-  height: 64px;
+  width: 28px;
+  height: 28px;
   @include for-lg-devices {
     width: 84px;
     height: 84px;
@@ -36,7 +40,7 @@
   display: flex;
   align-items: center;
   color: $highlight-color-primary;
-  font-size: 22px;
+  font-size: 14px;
   font-weight: 700;
   @include for-lg-devices {
     font-size: 28px;

@@ -7,11 +7,11 @@
 
 .prototype-btn-container {
   position: fixed;
-  top: 110px;
+  top: calc($navbar-size-mobile + 20px);
   right: 20px;
   z-index: 11;
   @include for-lg-devices {
-    top: 150px;
+    top: calc($navbar-size-desktop + 30px);
     right: 50px;
   }
 }
