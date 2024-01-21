@@ -10,8 +10,8 @@ const lato = Lato({
 })
 
 export const metadata = {
-  title: designer.fullName,
-  description: `Portfolio for UI/UX Designer, ${designer.fullName}.`,
+  title: `${designer.fullName} | UI/UX Designer`,
+  description: `Portfolio for the UI/UX Designer, ${designer.fullName}.`,
 }
 
 export default async function RootLayout({
