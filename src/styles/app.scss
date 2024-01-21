@@ -11,5 +11,8 @@ html {
   body {
     margin: 0 auto;
     background-color: $site-bg;
+    &.side-nav-open {
+      overflow: hidden;
+    }
   }
 }

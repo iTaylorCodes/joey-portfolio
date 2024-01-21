@@ -30,7 +30,7 @@ export default function ProjectPage({ params }: PropTypes) {
         <Image
           src={project.caseStudyImage!}
           alt=''
-          priority
+          quality={100}
           className={styles['case-study-image']}
         />
       </div>

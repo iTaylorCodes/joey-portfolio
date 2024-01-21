@@ -5,18 +5,32 @@
   max-width: 100%;
   display: flex;
   align-items: center;
-  gap: $spacing-lg;
+  gap: $spacing-sm;
   border-top: 1px solid $primary-border-color;
   padding: $spacing-sm;
+  @include for-sm-devices {
+    gap: $spacing-lg;
+  }
+  @include for-md-devices {
+    gap: $spacing-xlg;
+  }
   @include for-lg-devices {
     padding: $spacing-lg $spacing-xxxxlg;
-    gap: $spacing-xxxlg;
+    gap: $spacing-xxlg;
   }
   h2 {
     font-family: 'ITC Garamond Std';
-    font-size: 32px;
-    line-height: 36px;
     font-weight: 300;
+    font-size: 20px;
+    line-height: 24px;
+    @include for-sm-devices {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    @include for-md-devices {
+      font-size: 51px;
+      line-height: 55px;
+    }
     @include for-lg-devices {
       font-size: 70px;
       line-height: 74px;
@@ -26,8 +40,14 @@
 
 .icons {
   display: flex;
-  gap: $spacing-lg;
+  gap: $spacing-md;
+  @include for-sm-devices {
+    gap: $spacing-lg;
+  }
+  @include for-md-devices {
+    gap: $spacing-xlg;
+  }
   @include for-lg-devices {
-    gap: $spacing-xxxlg;
+    gap: $spacing-xxlg;
   }
 }
