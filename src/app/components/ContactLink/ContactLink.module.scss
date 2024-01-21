@@ -1,0 +1,44 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.contact-link {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-decoration: none;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $highlight-color-secondary;
+  border-radius: 11px;
+  width: 68px;
+  height: 68px;
+  @include for-lg-devices {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.image {
+  width: 64px;
+  height: 64px;
+  @include for-lg-devices {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+.method-name {
+  display: flex;
+  align-items: center;
+  color: $highlight-color-primary;
+  font-size: 22px;
+  font-weight: 700;
+  @include for-lg-devices {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,90 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.project {
+  display: flex;
+  gap: $spacing-xs;
+  flex-direction: column;
+  @include for-sm-devices {
+    gap: $spacing-xxxlg;
+    flex-direction: row;
+  }
+}
+
+.col-1 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include for-lg-devices {
+    width: 60%;
+  }
+}
+
+.col-2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  @include for-lg-devices {
+    width: 40%;
+  }
+}
+
+.images {
+  max-width: 100%;
+  height: auto;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+}
+
+.meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-lg 0;
+  margin-top: $spacing-lg;
+  border-top: 1px solid $primary-border-color;
+  border-bottom: 1px solid $primary-border-color;
+}
+
+.name {
+  font-size: 32px;
+  line-height: 36px;
+  @include for-lg-devices {
+    font-size: 45px;
+    line-height: 60px;
+  }
+}
+
+.type {
+  font-size: 16px;
+  line-height: 20px;
+  font-style: italic;
+  @include for-lg-devices {
+    font-size: 21px;
+    line-height: 25px;
+  }
+}
+
+.description {
+  font-size: 20px;
+  line-height: 25px;
+  @include for-lg-devices {
+    font-size: 28px;
+    line-height: 33px;
+  }
+}
+
+.btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: $spacing-md;
+  padding-top: $spacing-lg;
+}

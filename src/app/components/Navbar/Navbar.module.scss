@@ -1,0 +1,56 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: $spacing-lg;
+  justify-content: space-between;
+  padding: $spacing-sm;
+  background-color: $site-bg;
+  z-index: 10;
+  @include for-lg-devices {
+    padding: $spacing-lg $spacing-xxxxlg;
+  }
+}
+
+.designer-name {
+  color: $accent-color;
+  @include for-lg-devices {
+    white-space: nowrap;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: $spacing-md;
+  padding: 0;
+  margin: 0;
+  @include for-lg-devices {
+    gap: $spacing-xxxxlg;
+  }
+}
+
+.nav-link-item {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-link {
+  color: $ui-inactive-color;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  @include for-lg-devices {
+    white-space: nowrap;
+    font-size: 1.75rem;
+  }
+}
+
+.active {
+  color: $ui-active-color;
+  font-weight: 700;
+}

@@ -1,0 +1,63 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.contact-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xlg;
+  padding: $spacing-sm;
+  @include for-lg-devices {
+    gap: $spacing-xxxlg;
+    padding: $spacing-lg $spacing-xxxxlg;
+  }
+}
+
+.blurb {
+  font-size: 20px;
+  line-height: 30px;
+  @include for-lg-devices {
+    font-size: 50px;
+    line-height: 60px;
+  }
+}
+
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xlg;
+  @include for-lg-devices {
+    gap: $spacing-xxxlg;
+  }
+}
+
+.contact-method {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  @include for-lg-devices {
+    gap: $spacing-lg;
+  }
+}
+
+.method {
+  font-family: 'ITC Garamond Std';
+  font-weight: 300;
+  font-size: 3.25rem;
+  line-height: 3.5rem;
+  font-size: 40px;
+  line-height: 44px;
+  @include for-lg-devices {
+    font-size: 88px;
+    line-height: 92px;
+  }
+}
+
+.value {
+  width: fit-content;
+  font-size: 20px;
+  line-height: 30px;
+  @include for-lg-devices {
+    font-size: 50px;
+    line-height: 60px;
+  }
+}

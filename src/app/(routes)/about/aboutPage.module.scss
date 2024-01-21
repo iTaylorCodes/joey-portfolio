@@ -1,0 +1,103 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xxlg;
+  padding: $spacing-sm;
+  @include for-lg-devices {
+    gap: $spacing-xxxxlg;
+    padding: $spacing-lg $spacing-xxxxlg;
+  }
+}
+
+.header {
+  display: flex;
+  gap: $spacing-lg;
+  flex-direction: column;
+  @include for-sm-devices {
+    gap: $spacing-xxlg;
+    flex-direction: row;
+  }
+}
+
+.col-1 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: $spacing-xlg;
+  @include for-lg-devices {
+    width: 50%;
+  }
+}
+
+.col-2 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include for-lg-devices {
+    width: 50%;
+  }
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+}
+
+.image-container {
+  aspect-ratio: 1 / 1;
+  width: 530px;
+  max-width: 100%;
+  height: auto;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  @include for-lg-devices {
+    gap: $spacing-xlg;
+  }
+}
+
+.title {
+  border-bottom: 1px solid $primary-border-color;
+  @include for-lg-devices {
+    line-height: 105px;
+  }
+}
+
+.bio {
+  font-size: 20px;
+  line-height: 30px;
+  @include for-lg-devices {
+    font-size: 50px;
+    line-height: 60px;
+  }
+  p {
+    margin-bottom: $spacing-xlg;
+  }
+}
+
+.greeting {
+  display: flex;
+  justify-content: center;
+  font-family: 'ITC Garamond Std';
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 32px;
+  @include for-lg-devices {
+    font-size: 52px;
+    line-height: 62px;
+  }
+}

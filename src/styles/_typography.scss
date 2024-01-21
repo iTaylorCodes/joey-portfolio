@@ -1,0 +1,108 @@
+// Fonts
+/* Font face for ITC Garamond Std Book */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: normal;
+  font-style: normal;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Book/ITC Garamond Std Book.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Book Italic */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: normal;
+  font-style: italic;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Book Italic/ITC Garamond Std Book Italic.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Light */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 300;
+  font-style: normal;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Light/ITC Garamond Std Light.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Light Italic */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 300;
+  font-style: italic;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Light Italic/ITC Garamond Std Light Italic.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Bold */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 700;
+  font-style: normal;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Bold/ITC Garamond Std Bold.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Bold Italic */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 700;
+  font-style: italic;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Bold Italic/ITC Garamond Std Bold Italic.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Ultra */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 900;
+  font-style: normal;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Ultra/ITC Garamond Std Ultra.otf')
+    format('opentype');
+}
+
+/* Font face for ITC Garamond Std Ultra Italic */
+@font-face {
+  font-family: 'ITC Garamond Std';
+  font-weight: 900;
+  font-style: italic;
+  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Ultra Italic/ITC Garamond Std Ultra Italic.otf')
+    format('opentype');
+}
+
+// Default typography
+
+h1 {
+  margin: 0;
+  font-family: 'ITC Garamond Std';
+  font-weight: 300;
+  font-size: 3rem;
+  line-height: 3.25rem;
+  @include for-lg-devices {
+    font-size: 9rem;
+    line-height: 9.25rem;
+  }
+}
+h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 2rem;
+  @include for-lg-devices {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+}
+h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  @include for-lg-devices {
+    font-size: 2rem;
+    line-height: 2.25rem;
+  }
+}
+
+p {
+  margin: 0;
+}

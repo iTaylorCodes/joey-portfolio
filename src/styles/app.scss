@@ -1,19 +1,15 @@
 // Mixins
-@import './mixins.scss';
-@import './variables.scss';
-
-// Components
-@import '../components/Hobby/_Hobby.scss';
-@import '../components/Navbar/_Navbar.scss';
-@import '../components/ProjectOverview/_ProjectOverview.scss';
+@import 'mixins';
+@import 'variables';
+@import 'typography';
 
 // Pages
-@import './pages.scss';
+@import './page.scss';
 
 // Global Styles
 html {
   body {
     margin: 0 auto;
-    background-color: $secondary-color;
+    background-color: $site-bg;
   }
 }

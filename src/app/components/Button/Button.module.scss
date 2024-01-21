@@ -1,0 +1,23 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.btn {
+  width: fit-content;
+  border: 2px solid $primary-border-color;
+  border-radius: 8px;
+  padding: $spacing-xs $spacing-sm;
+  color: $text-color-primary;
+  background-color: $site-bg;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  &:focus-within {
+    color: $text-color-highlighted;
+    background-color: $ui-active-color;
+  }
+  @include for-lg-devices {
+    padding: $spacing-md $spacing-xlg;
+    font-size: 24px;
+  }
+}

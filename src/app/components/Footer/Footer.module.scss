@@ -1,0 +1,33 @@
+@import '@/styles/mixins';
+@import '@/styles/variables';
+
+.footer {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  border-top: 1px solid $primary-border-color;
+  padding: $spacing-sm;
+  @include for-lg-devices {
+    padding: $spacing-lg $spacing-xxxxlg;
+    gap: $spacing-xxxlg;
+  }
+  h2 {
+    font-family: 'ITC Garamond Std';
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 300;
+    @include for-lg-devices {
+      font-size: 70px;
+      line-height: 74px;
+    }
+  }
+}
+
+.icons {
+  display: flex;
+  gap: $spacing-lg;
+  @include for-lg-devices {
+    gap: $spacing-xxxlg;
+  }
+}

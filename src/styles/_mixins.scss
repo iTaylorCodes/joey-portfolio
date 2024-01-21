@@ -1,0 +1,52 @@
+// Breakpoints
+$sm: 576px;
+$md: 768px;
+$lg: 992px;
+$xlg: 1200px;
+$xxlg: 1400px;
+
+// Media Queries
+
+@mixin for-xsm-devices {
+  @media (max-width: $sm) {
+    @content;
+  }
+}
+@mixin for-sm-devices {
+  @media (min-width: $sm) {
+    @content;
+  }
+}
+@mixin for-md-devices {
+  @media (min-width: $md) {
+    @content;
+  }
+}
+@mixin for-lg-devices {
+  @media (min-width: $lg) {
+    @content;
+  }
+}
+@mixin for-xlg-devices {
+  @media (min-width: $xlg) {
+    @content;
+  }
+}
+@mixin for-xxlg-devices {
+  @media (min-width: $xxlg) {
+    @content;
+  }
+}
+
+// Mixins
+
+@mixin hide-scrollbar {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
