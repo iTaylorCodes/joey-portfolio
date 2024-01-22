@@ -2,6 +2,7 @@ import '@/styles/app.scss'
 
 import Navbar from '@/app/components/Navbar/Navbar'
 import { designer } from '@/lib/designerData'
+import { Analytics } from '@vercel/analytics/react'
 import { Lato } from 'next/font/google'
 
 const lato = Lato({
@@ -24,6 +25,7 @@ export default async function RootLayout({
       <body className={lato.className}>
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   )
