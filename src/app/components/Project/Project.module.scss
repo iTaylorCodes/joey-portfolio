@@ -3,11 +3,15 @@
 
 .project {
   display: flex;
-  gap: $spacing-xs;
+  padding: $spacing-lg 0;
+  gap: 0;
   flex-direction: column;
   @include for-sm-devices {
-    gap: $spacing-xxxlg;
+    gap: $spacing-lg;
     flex-direction: row;
+  }
+  @include for-md-devices {
+    gap: $spacing-xxxlg;
   }
 }
 
@@ -15,7 +19,6 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
   @include for-lg-devices {
     width: 60%;
   }
@@ -38,6 +41,7 @@
 }
 
 .image {
+  display: block;
   max-width: 100%;
   height: auto;
 }
@@ -48,7 +52,6 @@
   flex-direction: column;
   gap: $spacing-md;
   padding: $spacing-lg 0;
-  margin-top: $spacing-lg;
   border-top: 1px solid $primary-border-color;
   border-bottom: 1px solid $primary-border-color;
 }
