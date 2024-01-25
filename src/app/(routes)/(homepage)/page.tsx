@@ -18,12 +18,6 @@ export default function Home() {
           <p className={styles.intro}>{pageData.introduction}</p>
         </div>
 
-        <div className={styles['projects-label-container']}>
-          <label className={styles['projects-label']}>
-            Take a look <Arrow />
-          </label>
-        </div>
-
         <div className={styles.projects}>
           {Object.values(pageData.projects)
             .filter(({ visible }) => visible)
