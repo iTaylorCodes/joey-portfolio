@@ -14,6 +14,6 @@ export interface HomepageData {
 export const homepageData: HomepageData = {
   headerImage: image,
   headerImageAlt: 'Designer Graphic',
-  introduction: `I'm ${designer.firstName}, a UI/UX designer based in ${designer.location}. With a background in customer experiences and a drive for exploration and innovation in design.`,
+  introduction: `I'm ${designer.firstName}, a UI/UX designer based in ${designer.location}. With a background in customer experiences and a drive for exploration and innovation, I design user-centric digital products.`,
   projects: projects,
 }
