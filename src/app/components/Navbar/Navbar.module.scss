@@ -83,9 +83,17 @@
   display: flex;
   justify-content: center;
   background-color: $site-bg;
+  transform: rotateY(180deg);
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   @include for-sm-devices {
     display: none;
   }
+}
+
+.open {
+  transform: rotateY(0deg);
 }
 
 .side-nav-links {

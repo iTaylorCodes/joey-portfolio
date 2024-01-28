@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
 import styles from './Navbar.module.scss'
 
 const Navbar = () => {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 
   const navData = navigationData
@@ -25,7 +25,9 @@ const Navbar = () => {
   return (
     <nav className={styles.navbar}>
       <h2 className={styles['designer-name']}>
-        <a href='/'>{designer.fullName}</a>
+        <Link href='/' onClick={() => setTimeout(() => setIsOpen(false), 100)}>
+          {designer.fullName}
+        </Link>
       </h2>
       <ul className={styles['nav-links']}>
         {Object.keys(navData).map((key, index) => (
@@ -42,19 +44,19 @@ const Navbar = () => {
         ))}
       </ul>
       <div className={styles['side-nav-btn']}>
-        <Hamburger toggled={isOpen} size={20} toggle={setOpen} />
+        <Hamburger toggled={isOpen} size={20} toggle={setIsOpen} />
       </div>
+
       <div
-        className={styles['side-nav']}
-        style={{
-          visibility: isOpen ? 'visible' : 'hidden',
-        }}
+        className={`${styles['side-nav']} ${
+          isOpen ? styles.open : styles.closed
+        }`}
       >
         <ul className={styles['side-nav-links']}>
           {Object.keys(sideNavData).map((key, index) => (
             <li
               className={styles['nav-link-item']}
-              onClick={() => setTimeout(() => setOpen(false), 100)}
+              onClick={() => setTimeout(() => setIsOpen(false), 100)}
               key={index}
             >
               <Link

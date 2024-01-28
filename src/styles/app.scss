@@ -10,9 +10,23 @@
 html {
   body {
     margin: 0 auto;
-    background-color: $site-bg;
+    background-color: lightgrey;
     &.side-nav-open {
       overflow: hidden;
+      main {
+        transform: rotateY(180deg);
+      }
+    }
+    main {
+      background-color: $site-bg;
+      transform: rotateY(0deg);
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      backface-visibility: hidden;
+      min-height: calc(100vh - $navbar-size-mobile - $spacing-lg);
+      @include for-lg-devices {
+        min-height: calc(100vh - $navbar-size-desktop - $spacing-xxxlg);
+      }
     }
   }
 }
