@@ -1,5 +1,5 @@
 import { User } from '@/types/user'
-import joey from '@/lib/assets/images/joey1.png'
+import joey from '@/lib/assets/images/joey1.webp'
 
 export const designer: User = {
   firstName: 'Joey',

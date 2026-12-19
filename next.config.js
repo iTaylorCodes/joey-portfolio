@@ -1,11 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Build the site as plain static files (in `out/`) for GitHub Pages.
+  output: 'export',
   images: {
-    domains: [
-      '127.0.0.1',
-      'cms.designerjoeytaylor.com',
-      'admin.designerjoeytaylor.com',
-    ],
+    // GitHub Pages has no image server, so images are served as-is.
+    unoptimized: true,
   },
 }
 

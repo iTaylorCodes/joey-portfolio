@@ -1,47 +1,40 @@
 # UI/UX Designer Portfolio Site
 
-This is a portfolio site for the UI/UX Designer, Joey Taylor.
+The portfolio site for the UI/UX designer Joey Taylor.
 
----
+**Live at https://www.designerjoeytaylor.com**
 
-## Features
+Built with Next.js 14 (static export), TypeScript and SCSS.
 
-- Built with Next.js
-- Uses TypeScript
-- Responsive design
-- SEO friendly
-- Easy to update
+## Getting started
 
----
+Requires Node 22 (see `.nvmrc`).
 
-## Getting Started
+```bash
+git clone https://github.com/iTaylorCodes/joey-portfolio.git
+cd joey-portfolio
+npm install
+npm run dev
+```
 
-To get started, you will need to:
+| Script          | What it does                                    |
+| --------------- | ----------------------------------------------- |
+| `npm run dev`   | Start the dev server at http://localhost:3000   |
+| `npm run build` | Build the static site to `out/`                 |
+| `npm run lint`  | Lint                                            |
 
-### 1. Clone this repository
+## Editing content
 
-`$ git clone https://github.com/iTaylorCodes/joey-portfolio.git`
+The site's words, links and images are in `src/lib/`. See `CLAUDE.md` for
+which file holds what, and for image size guidelines.
 
-### 2. Change into the project directory
+## Deploying
 
-`$ cd joey-portfolio`
+The site is hosted on GitHub Pages and deploys automatically:
 
-### 3. Copy `.env.example` file into `.env.local` and add necessary env variables
+- **Push to `main`:** `.github/workflows/deploy.yml` lints, builds, and publishes `out/` to Pages. The site updates about a minute later.
+- **Pull requests:** the same lint and build run as a check, without publishing.
+- **Manual redeploy:** run the "Build and deploy" workflow from the Actions tab.
 
-### 4. Install the dependencies
-
-`$ npm install`
-
-### 5. Run the development server
-
-`$ npm run dev`
-
----
-
-## Deployment
-
-To deploy this project, you can use the following services:
-
-- Vercel
-- Netlify
-- AWS Amplify
+In the repo's Settings → Pages, Source is **GitHub Actions** and the custom
+domain is `www.designerjoeytaylor.com`, with **Enforce HTTPS** on.

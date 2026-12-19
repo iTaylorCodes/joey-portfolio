@@ -1,10 +1,10 @@
 import gamerCaseStudy from '@/lib/assets/case-studies/gamer.png'
 import savrCaseStudy from '@/lib/assets/case-studies/savr.png'
 import trellisedCaseStudy from '@/lib/assets/case-studies/trellised.png'
-import gamer from '@/lib/assets/images/gamer.png'
-import harp from '@/lib/assets/images/harp.png'
-import savr from '@/lib/assets/images/savr.png'
-import trellised from '@/lib/assets/images/trellised.png'
+import gamer from '@/lib/assets/images/gamer.webp'
+import harp from '@/lib/assets/images/harp.webp'
+import savr from '@/lib/assets/images/savr.webp'
+import trellised from '@/lib/assets/images/trellised.webp'
 import { Projects } from '@/types/project'
 
 export const projects: Projects = {
