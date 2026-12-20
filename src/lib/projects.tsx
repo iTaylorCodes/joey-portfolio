@@ -38,9 +38,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The long case-study images, shown on each project's own page.
-import gamerCaseStudy from '@/lib/assets/case-studies/gamer.png'
-import savrCaseStudy from '@/lib/assets/case-studies/savr.png'
-import trellisedCaseStudy from '@/lib/assets/case-studies/trellised.png'
+import gamerCaseStudy from '@/lib/assets/case-studies/gamer.jpg'
+import savrCaseStudy from '@/lib/assets/case-studies/savr.jpg'
+import trellisedCaseStudy from '@/lib/assets/case-studies/trellised.jpg'
 // The thumbnail images, shown on the homepage cards.
 import gamer from '@/lib/assets/images/gamer.webp'
 import harp from '@/lib/assets/images/harp.webp'

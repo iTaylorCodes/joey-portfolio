@@ -18,6 +18,13 @@ $primary-border-color: #000000; // button borders and divider lines
 $highlight-color-primary: $ui-active-color; // footer contact labels
 $highlight-color-secondary: #97e0d391; // light teal behind the footer icons
 
+// Fonts
+// The heading font: EB Garamond, a free Garamond from Google Fonts. It's
+// installed with the site (the @fontsource/eb-garamond package, loaded in
+// src/app/layout.tsx). Garamond, Georgia and serif are fallbacks while it loads.
+// The body text font, Lato, is also set up in src/app/layout.tsx.
+$heading-font: 'EB Garamond', Garamond, Georgia, serif;
+
 // Spacing, used for padding and gaps (1rem is 16px)
 $spacing-xs: 0.5rem; // 8px
 $spacing-sm: 1rem; // 16px

@@ -35,8 +35,10 @@ only touch these files, not the page components.
 Images are in `src/lib/assets/`:
 
 - `images/`: homepage project thumbnails and Joey's photo.
-- `case-studies/`: the long case-study images shown on `/project/<name>`.
+- `case-studies/`: the long case-study images (`.jpg`) shown on `/project/<key>`.
 - `icons/`: contact icons.
+
+Fonts: headings use EB Garamond (`$heading-font`, installed from npm as `@fontsource/eb-garamond`); body text uses Lato from Google Fonts. Both are loaded in `src/app/layout.tsx`. Don't add font files to the repo unless their license allows it.
 
 Styles are SCSS: shared ones in `src/styles/`, and each page or component has a
 `.module.scss` file next to it.
@@ -60,7 +62,7 @@ GitHub Pages serves images exactly as they are, with no resizing, so add
 images at a sensible size:
 
 - Thumbnails and photos: about 2000 px wide at most, saved as `.webp` (quality around 85). Keep each one under about 300 KB.
-- Case-study images: keep the text readable. They are long and can be large, but anything over about 10 MB makes the page slow on phones.
+- Case-study images: save as high-quality `.jpg` at their full width (quality around 88), so the text stays readable. Keep each under about 10 MB. JPEG has no transparency, so fill transparent areas with the site background, `#fff7ef`.
 
 To convert an image, use Pillow, for example:
 `python3 -c "from PIL import Image; im=Image.open('in.png'); im.thumbnail((2000, 20000)); im.save('out.webp', quality=85)"`

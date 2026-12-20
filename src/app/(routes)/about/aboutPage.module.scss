@@ -97,8 +97,8 @@
 .greeting {
   display: flex;
   justify-content: center;
-  font-family: 'ITC Garamond Std';
-  font-weight: 300;
+  font-family: $heading-font;
+  font-weight: 400;
   font-size: 22px;
   line-height: 32px;
   @include for-lg-devices {

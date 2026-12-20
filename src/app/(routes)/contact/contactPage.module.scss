@@ -45,8 +45,8 @@
 
 // The "Email" and "LinkedIn" headings.
 .method {
-  font-family: 'ITC Garamond Std';
-  font-weight: 300;
+  font-family: $heading-font;
+  font-weight: 400;
   font-size: 40px;
   line-height: 44px;
   @include for-lg-devices {

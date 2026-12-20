@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Site layout
 //
-// The frame around every page: it loads the site-wide styles and the Lato
-// font, puts the Navbar at the top, and sets the details browsers and other
+// The frame around every page: it loads the site-wide styles and the fonts,
+// puts the Navbar at the top, and sets the details browsers and other
 // websites read about the site (the tab title, the search-engine description,
 // and the preview card that appears when someone shares a link on LinkedIn,
 // iMessage, Slack and so on).
@@ -10,6 +10,10 @@
 // Each page's own content goes where {children} is below.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// The heading font, EB Garamond (regular and italic). It's stored with the
+// site, so it doesn't need to be downloaded from Google when the site is built.
+import '@fontsource/eb-garamond/400.css'
+import '@fontsource/eb-garamond/400-italic.css'
 import '@/styles/app.scss'
 
 import Navbar from '@/app/components/Navbar/Navbar'
@@ -19,7 +23,7 @@ import type { Metadata } from 'next'
 import { Lato } from 'next/font/google'
 
 // The site's main font, Lato, downloaded from Google Fonts when the site is
-// built. The headings use ITC Garamond instead (see src/styles/_typography.scss).
+// built. Headings use EB Garamond instead (imported at the top of this file).
 const lato = Lato({
   subsets: ['latin'],
   weight: ['100', '300', '400', '700', '900'],

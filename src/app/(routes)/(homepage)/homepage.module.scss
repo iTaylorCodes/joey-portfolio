@@ -39,12 +39,12 @@
   }
 }
 
-// The big introduction paragraph, in ITC Garamond.
+// The big introduction paragraph, in the heading font.
 .intro {
-  font-family: 'ITC Garamond Std';
+  font-family: $heading-font;
   font-size: 28px;
   line-height: 32px;
-  font-weight: 300;
+  font-weight: 400;
   @include for-lg-devices {
     font-size: 52px;
     line-height: 62.4px;

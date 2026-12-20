@@ -1,92 +1,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Typography: fonts and default heading sizes
+// Typography: default heading sizes
 //
-// The headings and large text use ITC Garamond, loaded from the font files in
-// src/lib/assets/fonts/. Each @font-face block below connects one font file
-// to a weight (300 light, normal/400 book, 700 bold, 900 ultra) and a style
-// (normal or italic). The body text uses Lato, set up in src/app/layout.tsx.
+// Fonts: headings and large text use EB Garamond ($heading-font in
+// _variables.scss); body text uses Lato. Both are loaded in src/app/layout.tsx.
 // ─────────────────────────────────────────────────────────────────────────────
-
-// Fonts
-/* Font face for ITC Garamond Std Book */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: normal;
-  font-style: normal;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Book/ITC Garamond Std Book.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Book Italic */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: normal;
-  font-style: italic;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Book Italic/ITC Garamond Std Book Italic.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Light */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 300;
-  font-style: normal;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Light/ITC Garamond Std Light.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Light Italic */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 300;
-  font-style: italic;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Light Italic/ITC Garamond Std Light Italic.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Bold */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 700;
-  font-style: normal;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Bold/ITC Garamond Std Bold.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Bold Italic */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 700;
-  font-style: italic;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Bold Italic/ITC Garamond Std Bold Italic.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Ultra */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 900;
-  font-style: normal;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Ultra/ITC Garamond Std Ultra.otf')
-    format('opentype');
-}
-
-/* Font face for ITC Garamond Std Ultra Italic */
-@font-face {
-  font-family: 'ITC Garamond Std';
-  font-weight: 900;
-  font-style: italic;
-  src: url('../lib/assets/fonts/ITC Garamond Std/ITC Garamond Std Ultra Italic/ITC Garamond Std Ultra Italic.otf')
-    format('opentype');
-}
 
 // Default sizes for headings. Each one is smaller on phones and grows on
 // screens 992px wide and up. Pages can override these in their own style files.
 
 h1 {
   margin: 0;
-  font-family: 'ITC Garamond Std';
-  font-weight: 300;
+  font-family: $heading-font;
+  font-weight: 400;
   font-size: 3rem;
   line-height: 3.25rem;
   @include for-lg-devices {
