@@ -1,3 +1,7 @@
+// Styles for the homepage (src/app/(routes)/(homepage)/page.tsx).
+// Colors and spacing ($names) come from src/styles/_variables.scss; the
+// @include for-…-devices blocks apply from that screen width up (see
+// src/styles/_mixins.scss).
 @import '@/styles/mixins';
 @import '@/styles/variables';
 
@@ -35,6 +39,7 @@
   }
 }
 
+// The big introduction paragraph, in ITC Garamond.
 .intro {
   font-family: 'ITC Garamond Std';
   font-size: 28px;
@@ -44,11 +49,6 @@
     font-size: 52px;
     line-height: 62.4px;
   }
-}
-
-.projects-label-container {
-  display: flex;
-  justify-content: center;
 }
 
 .projects {

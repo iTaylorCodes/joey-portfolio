@@ -5,6 +5,15 @@ https://www.designerjoeytaylor.com. Joey updates it with Claude. Anything
 pushed to `main` goes live automatically about a minute later, so treat
 every push to `main` as publishing.
 
+Joey is a designer, not a developer. When you work with him:
+
+- Explain what you changed in plain words, and what he'll see on the site.
+- Before pushing, tell him which pages changed and check them in the local preview.
+- Every file starts with a plain-English comment saying what it does, and the
+  code has comments explaining what each part is for. Keep them accurate:
+  update a comment when you change the code it describes, and add comments in
+  the same style to anything new.
+
 ## Where things live
 
 All of the site's words, links and images are in `src/lib/`. Most changes
@@ -30,9 +39,10 @@ Styles are SCSS: shared ones in `src/styles/`, and each page or component has a
 
 ## Projects
 
-Each entry in `src/lib/projects.tsx` is one project card on the homepage. Its
-key (for example `gamer`) must be the project's `name` in lowercase, because the
-"View Case Study" button links to `/project/<lowercase name>`.
+Each entry in `src/lib/projects.tsx` is one project card on the homepage, in
+the order listed. Its key (for example `gamer`) is the end of the project's web
+address (`/project/gamer`), so use lowercase letters and dashes only. The
+`name` shown on the card can be anything.
 
 - `caseStudyImage`: the project gets its own page at `/project/<key>` showing that image.
 - `externalCaseStudyLink`: the button opens that link instead (Harp uses a Google Doc), and no page is built.
@@ -70,7 +80,16 @@ every push.
 - Progress and errors are on the repo's **Actions** tab.
 - The site is a static export (`output: 'export'` in `next.config.js`), so there is no server. Don't add API routes, server actions, middleware, `next/image` optimization or anything that needs a server at request time, because the build will fail.
 - A new dynamic route needs `generateStaticParams`, as `src/app/(routes)/project/[projectName]/page.tsx` has.
+- `src/app/layout.tsx` wraps every page (navbar, fonts, link-preview details), and `src/app/not-found.tsx` becomes `404.html`.
+- Buttons are links: use `<Button href=… text=… />` from `src/app/components/Button`, never a `<button>` inside an `<a>`. Links to other websites get `newTab`.
+- Each page sets its browser tab title with `export const metadata = { title: '…' }`.
 - The custom domain is set in the repo's Settings → Pages. Don't add a `CNAME` file.
+
+## Things to know
+
+- The bio in `src/lib/designerData.tsx` is HTML: each paragraph goes in `<p>…</p>`.
+- A new contact method needs an icon in `src/lib/assets/icons/` and an entry in `contactIcons` in `src/app/components/Footer/Footer.tsx`, or it won't appear in the footer.
+- The gray of the inactive menu links (`$ui-inactive-color`) is too light to meet accessibility contrast guidelines. It's Joey's design choice; mention it if he works on the navbar.
 
 ## Rules
 

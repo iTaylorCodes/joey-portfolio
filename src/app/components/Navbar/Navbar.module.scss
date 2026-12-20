@@ -1,6 +1,11 @@
+// Styles for Navbar.tsx: the bar at the top of every page, and the phone menu.
+// Colors and spacing ($names) come from src/styles/_variables.scss; the
+// @include for-…-devices blocks apply from that screen width up (see
+// src/styles/_mixins.scss).
 @import '@/styles/mixins';
 @import '@/styles/variables';
 
+// The bar itself. position: sticky keeps it at the top while scrolling.
 .navbar {
   position: sticky;
   top: 0;
@@ -19,6 +24,7 @@
   }
 }
 
+// Joey's name on the left.
 .designer-name {
   line-height: 48px;
   @include for-lg-devices {
@@ -31,6 +37,7 @@
   }
 }
 
+// The row of links: hidden on small phones, shown from 576px wide.
 .nav-links {
   display: none;
   @include for-sm-devices {
@@ -51,6 +58,7 @@
   list-style: none;
 }
 
+// Each menu link. Gray by default ($ui-inactive-color)...
 .nav-link {
   color: $ui-inactive-color;
   font-size: 1.25rem;
@@ -63,17 +71,21 @@
   }
 }
 
+// ...and bold teal for the page being viewed.
 .active {
   color: $ui-active-color;
   font-weight: 700;
 }
 
+// The hamburger button: shown on small phones only.
 .side-nav-btn {
   @include for-sm-devices {
     display: none;
   }
 }
 
+// The full-screen phone menu. It's flipped around (rotateY 180deg) with its
+// back hidden, so it's invisible until .open flips it to face the visitor.
 .side-nav {
   position: absolute;
   width: 100vw;

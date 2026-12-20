@@ -1,3 +1,17 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Build and deploy
+#
+# This is the robot that publishes the site. GitHub runs it automatically:
+#   - Every push to `main`: it checks the code, builds the site and publishes
+#     it to GitHub Pages. The live site updates about a minute later.
+#   - Every pull request: it checks and builds, but doesn't publish, so problems
+#     show up before anything goes live.
+#   - By hand: on the repo's Actions tab, pick "Build and deploy", then "Run workflow".
+#
+# If any step fails, nothing is published and the live site stays as it was.
+# The Actions tab shows which step failed and why.
+# ──────────────────────────────────────────────────────────────────────────────
+
 name: Build and deploy
 
 on:
@@ -9,27 +23,36 @@ on:
 permissions:
   contents: read
 
+# If two pushes happen close together, only the newest one is published.
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Step 1: build the site.
   build:
     runs-on: ubuntu-latest
     steps:
+      # Download the code.
       - uses: actions/checkout@v7
+      # Install Node.js, at the version in the .nvmrc file.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
+      # Install the packages the site uses (listed in package.json).
       - run: npm ci
+      # Check the code for common mistakes.
       - run: npm run lint
+      # Build the finished site into the out/ folder.
       - run: npm run build
+      # Hand the out/ folder to the next step (main branch only).
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: out
 
+  # Step 2: publish the built site to GitHub Pages (main branch only).
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build

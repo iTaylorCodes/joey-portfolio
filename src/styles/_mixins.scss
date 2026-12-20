@@ -1,11 +1,28 @@
-// Breakpoints
-$sm: 576px;
-$md: 768px;
-$lg: 992px;
-$xlg: 1200px;
-$xxlg: 1400px;
+// ─────────────────────────────────────────────────────────────────────────────
+// Screen sizes and reusable style snippets
+//
+// The site is designed phone-first: styles written plainly apply to phones,
+// and styles inside one of the for-…-devices blocks below apply from that
+// screen width upwards. For example:
+//
+//   .title {
+//     font-size: 20px;              // phones
+//     @include for-lg-devices {
+//       font-size: 40px;            // screens 992px wide and up
+//     }
+//   }
+// ─────────────────────────────────────────────────────────────────────────────
 
-// Media Queries
+// Breakpoints: the screen widths where the layout changes
+$sm: 576px; // large phones
+$md: 768px; // tablets
+$lg: 992px; // small laptops
+$xlg: 1200px; // laptops and desktops
+$xxlg: 1400px; // large desktops
+
+// Media queries
+// for-xsm-devices is the odd one out: it applies to screens 576px wide and
+// *smaller* (small phones only).
 
 @mixin for-xsm-devices {
   @media (max-width: $sm) {
@@ -38,7 +55,8 @@ $xxlg: 1400px;
   }
 }
 
-// Mixins
+// Reusable snippets
+// Hides the scrollbar while still letting the content scroll.
 
 @mixin hide-scrollbar {
   /* Hide scrollbar for Chrome, Safari and Opera */

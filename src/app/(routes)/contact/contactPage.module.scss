@@ -1,3 +1,7 @@
+// Styles for the Contact page (src/app/(routes)/contact/page.tsx).
+// Colors and spacing ($names) come from src/styles/_variables.scss; the
+// @include for-…-devices blocks apply from that screen width up (see
+// src/styles/_mixins.scss).
 @import '@/styles/mixins';
 @import '@/styles/variables';
 
@@ -39,11 +43,10 @@
   }
 }
 
+// The "Email" and "LinkedIn" headings.
 .method {
   font-family: 'ITC Garamond Std';
   font-weight: 300;
-  font-size: 3.25rem;
-  line-height: 3.5rem;
   font-size: 40px;
   line-height: 44px;
   @include for-lg-devices {

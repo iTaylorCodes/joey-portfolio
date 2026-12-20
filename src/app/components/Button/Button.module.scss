@@ -1,23 +1,44 @@
+// Styles for the Button component (Button.tsx).
+// Colors and spacing come from src/styles/_variables.scss, so changing a color
+// there changes it everywhere it's used.
 @import '@/styles/mixins';
 @import '@/styles/variables';
 
+// Shared by every button: shape, size and text.
 .btn {
+  display: inline-block;
   width: fit-content;
   border: 2px solid $primary-border-color;
   border-radius: 8px;
   padding: $spacing-xs $spacing-sm;
-  color: $text-color-primary;
-  background-color: $site-bg;
   font-size: 16px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: none; // links are underlined by default; buttons aren't
   cursor: pointer;
-  &:focus-within {
-    color: $text-color-highlighted;
-    background-color: $ui-active-color;
-  }
+  // Bigger padding and text on large screens (992px wide and up).
   @include for-lg-devices {
     padding: $spacing-md $spacing-xlg;
     font-size: 24px;
+  }
+}
+
+// The default look: cream background with black text.
+.outline {
+  color: $text-color-primary;
+  background-color: $site-bg;
+  // When someone reaches the button with the Tab key, fill it with teal
+  // so they can see where they are.
+  &:focus-visible {
+    color: $text-color-highlighted;
+    background-color: $ui-active-color;
+  }
+}
+
+// The filled magenta look, used for "Try Prototype".
+.primary {
+  color: $text-color-highlighted;
+  background-color: $accent-color;
+  &:focus-visible {
+    background-color: $accent-color-secondary;
   }
 }
