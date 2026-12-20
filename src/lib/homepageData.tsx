@@ -24,7 +24,7 @@ export interface HomepageData {
 export const homepageData: HomepageData = {
   headerImage: image,
   // A short description of the illustration, read by screen readers.
-  headerImageAlt: 'Wowhead Reimagined personalized player dashboard',
+  headerImageAlt: 'Wowhead Reimagined grayscale character-aware homepage wireframe',
   // The introduction paragraph. ${designer.firstName} and ${designer.location}
   // fill in Joey's first name and city from src/lib/designerData.tsx.
   introduction: `I’m ${designer.firstName}, a UX/UI designer in ${designer.location}. I turn complex information into approachable digital experiences, with a background in customer experience and a passion for games.`,

@@ -23,6 +23,7 @@ export interface Project {
   externalCaseStudyLink?: string
   liveProjectLink?: string
   prototypeLink?: string
+  prototypeLabel?: string
   figmaLink?: string
   featured?: boolean
   visible: boolean

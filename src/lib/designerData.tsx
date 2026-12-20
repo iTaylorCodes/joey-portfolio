@@ -30,7 +30,7 @@ export const designer: User = {
   bio: `<p>I'm Joey Taylor, a UX/UI designer based in Los Angeles. I design digital experiences that make information easier to find, understand and act on, with a particular interest in gaming communities and complex products.</p>
   <p>Before design, I led retail teams at Starbucks and Justice. Years of working directly with people taught me to listen carefully, spot friction and turn everyday problems into practical improvements. I completed Springboard's UX/UI Design certificate in 2023, with over 700 hours of mentor-led training and four portfolio projects.</p>
   <p>My design process combines user research, information architecture, wireframing, interactive Figma prototypes and usability testing. I enjoy translating feedback into specific changes in an interface rather than treating research as a separate activity.</p>
-  <p>As a longtime World of Warcraft player, I know how much thoughtful interaction design matters when people are navigating dense information. My independent Wowhead concept explores that challenge through character-aware discovery, and was developed with AI assistance.</p>`,
+  <p>As a longtime World of Warcraft player, I know how much thoughtful interaction design matters when people are navigating dense information. My independent Wowhead wireframe explores that challenge through character-aware discovery, with AI-assisted prototyping.</p>`,
   // The web résumé and downloadable PDF are both hosted with this portfolio.
   resumeLink: '/resume',
   // Ways to contact Joey, shown on the Contact page and in the homepage footer.

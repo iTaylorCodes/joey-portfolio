@@ -28,13 +28,13 @@ export default function ProjectPage({ params }: PropTypes) {
   return (
     <main className={styles.page}>
       <div className={styles.container}>
-        <Link className={styles.back} href='/#work'>← All work</Link>
+        <Link className={styles.back} href='/#work'>Back to all work</Link>
         <header className={styles.header}>
           <p className={styles.type}>{project.type}</p>
           <h1>{project.name}</h1>
           <p className={styles.lead}>{project.description}</p>
           <div className={styles.actions}>
-            {project.prototypeLink && <Button href={project.prototypeLink} text='Try interactive prototype' variant='primary' newTab />}
+            {project.prototypeLink && <Button href={project.prototypeLink} text={project.prototypeLabel ?? 'Try interactive prototype'} variant='primary' newTab />}
             {project.figmaLink && <Button href={project.figmaLink} text='Open Figma exploration' newTab />}
             {project.externalCaseStudyLink && <Button href={project.externalCaseStudyLink} text='Original case study' newTab />}
           </div>
@@ -44,9 +44,11 @@ export default function ProjectPage({ params }: PropTypes) {
             <div><dt>Outcome</dt><dd>{project.outcome}</dd></div>
           </dl>
         </header>
-        <div className={styles.cover}>
+        {/* Provide a readable full-resolution preview, especially on phones. */}
+        <figure className={styles.cover}>
           <Image src={project.images[0]} alt={`${project.name} project preview`} priority />
-        </div>
+          <figcaption><a href={project.images[0].src} target='_blank' rel='noopener noreferrer'>Open full-size preview</a></figcaption>
+        </figure>
         <div className={styles.story}>
           {project.sections.map((section, index) => (
             <section key={section.heading} id={`section-${index + 1}`} className={styles.section}>
@@ -58,7 +60,11 @@ export default function ProjectPage({ params }: PropTypes) {
               {section.image && (
                 <figure className={`${styles.figure} ${section.image.width < section.image.height ? styles.mobile : ''}`}>
                   <Image src={section.image} alt={section.imageAlt ?? section.heading} />
-                  {section.caption && <figcaption>{section.caption}</figcaption>}
+                  {/* Full-size wireframes and screenshots remain readable on smaller screens. */}
+                  <figcaption>
+                    {section.caption && <span>{section.caption} </span>}
+                    <a href={section.image.src} target='_blank' rel='noopener noreferrer' aria-label={`Open full-size image: ${section.heading}`}>Open full size</a>
+                  </figcaption>
                 </figure>
               )}
             </section>

@@ -8,7 +8,7 @@ export const resume = {
       context: 'Independent, AI-assisted concept',
       bullets: [
         'Explored character- and game-version-aware discovery across guides, search and saved resources.',
-        'Developed a portfolio concept and interactive prototype with AI assistance; not commissioned by Wowhead.',
+        'Developed an interactive wireframe with AI assistance; independent concept, not commissioned by Wowhead.',
       ],
     },
     {
@@ -37,7 +37,7 @@ export const resume = {
   ],
   experience: [
     { name: 'Starbucks', title: 'Store Manager', dates: '2013–2020', description: 'Managed and trained a 10-person team; oversaw scheduling, inventory and sales goals.' },
-    { name: 'Justice / Limited Too', title: 'Store Manager', dates: '2010–2013', description: 'Led a 20-person team at a store with $1M annual sales; planned floor layouts and window displays.' },
+    { name: 'Justice / Limited Too', title: 'Store Manager', dates: '2007–2013', description: 'Led a 20-person team at a store with $1M annual sales; planned floor layouts and window displays.' },
   ],
   education: { name: 'Springboard', credential: 'UX/UI Design Certificate', date: '2023', description: '700+ hours of mentor-led training and four portfolio projects.' },
   skills: ['Figma', 'User research', 'Usability testing', 'Information architecture', 'Wireframing', 'Interactive prototyping', 'Responsive UI', 'Design systems'],

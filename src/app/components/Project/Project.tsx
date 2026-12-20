@@ -22,7 +22,7 @@ export default function Project({ project, slug }: PropTypes) {
         <div className={styles.actions}>
           <Button href={href} text='View case study' variant={project.featured ? 'primary' : 'outline'} />
           {project.featured && project.prototypeLink && (
-            <Button href={project.prototypeLink} text='Try prototype' newTab />
+            <Button href={project.prototypeLink} text={project.prototypeLabel ?? 'Try prototype'} newTab />
           )}
         </div>
       </div>
