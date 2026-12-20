@@ -1,0 +1,34 @@
+// Online résumé. Print media produces a clean one-page US-letter résumé with
+// selectable text and no nav or action controls.
+@import '@/styles/variables';
+.page { padding: 2.5rem 0 4rem; }
+.wrap { width: min(100% - 2rem, 850px); margin: auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.paper { background: white; color: #24322e; padding: clamp(1.25rem, 5vw, 3rem); border: 1px solid #d5d9ce; border-radius: 12px; display: grid; gap: 1.3rem; font-size: .96rem; line-height: 1.6; }
+.header { display: grid; gap: .25rem; }
+.header h1 { font-family: 'Lato', Arial, sans-serif; font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -.04em; }
+.title { font-size: 1.14rem; color: $ui-active-color; font-weight: 700; }
+.contact { display: flex; flex-wrap: wrap; gap: .3rem .7rem; font-size: .86rem; padding-top: .55rem; }
+.contact a { overflow-wrap: anywhere; }
+.section { display: grid; gap: .8rem; }
+.section h2 { font: 700 .8rem/1.4 'Lato', Arial, sans-serif; text-transform: uppercase; letter-spacing: .09em; padding-bottom: .45rem; border-bottom: 1px solid #c9d4ca; color: $ui-active-color; }
+.entry { display: grid; gap: .25rem; }
+.entry h3 { font: 700 .97rem/1.4 'Lato', Arial, sans-serif; }
+.entry h3 span { font-weight: 400; }
+.entry ul { padding-left: 1.13rem; margin: 0; }
+.entry li { margin-bottom: .18rem; }
+@page { size: letter; margin: .55in .65in; }
+@media print {
+  .page { padding: 0; min-height: 0; }
+  .wrap { margin: 0; width: 100%; }
+  .toolbar { display: none; }
+  .paper { border: 0; border-radius: 0; padding: 0; font-size: 9.6pt; line-height: 1.36; gap: 10pt; }
+  .header h1 { font-size: 25pt; }
+  .title { font-size: 12pt; }
+  .contact { font-size: 8.8pt; padding-top: 3pt; }
+  .section { gap: 6pt; break-inside: avoid; }
+  .section h2 { font-size: 9pt; padding-bottom: 3pt; }
+  .entry { gap: 1pt; break-inside: avoid; }
+  .entry h3 { font-size: 10pt; }
+  .entry li { margin-bottom: 1pt; }
+}

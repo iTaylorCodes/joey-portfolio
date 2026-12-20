@@ -1,40 +1,25 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Design tokens: the site's colors, spacing and sizes
-//
-// Every style file uses these names (like $accent-color) instead of typing the
-// value, so changing a value here changes it across the whole site.
-// ─────────────────────────────────────────────────────────────────────────────
-
-// Colors
-$site-bg: #fff7ef; // the cream page background
-$accent-color: #940f76; // magenta: Joey's name and the "Try Prototype" button
-$accent-color-secondary: #5c0048; // darker magenta: "Try Prototype" when focused
-$ui-active-color: #015f5e; // teal: the menu link for the page being viewed
-$ui-inactive-color: #9f9f9f; // gray: the other menu links
-$text-color-primary: #000000; // body text
-$text-color-secondary: #404040; // softer text
-$text-color-highlighted: #f4f4f4; // near-white text on dark buttons
-$primary-border-color: #000000; // button borders and divider lines
-$highlight-color-primary: $ui-active-color; // footer contact labels
-$highlight-color-secondary: #97e0d391; // light teal behind the footer icons
-
-// Fonts
-// The heading font: EB Garamond, a free Garamond from Google Fonts. It's
-// installed with the site (the @fontsource/eb-garamond package, loaded in
-// src/app/layout.tsx). Garamond, Georgia and serif are fallbacks while it loads.
-// The body text font, Lato, is also set up in src/app/layout.tsx.
-$heading-font: 'EB Garamond', Garamond, Georgia, serif;
-
-// Spacing, used for padding and gaps (1rem is 16px)
-$spacing-xs: 0.5rem; // 8px
-$spacing-sm: 1rem; // 16px
-$spacing-md: 1.5rem; // 24px
-$spacing-lg: 2rem; // 32px
-$spacing-xlg: 2.5rem; // 40px
-$spacing-xxlg: 3rem; // 48px
-$spacing-xxxlg: 4rem; // 64px
-$spacing-xxxxlg: 5rem; // 80px
-
-// Height of the navbar, used to position things just below it
-$navbar-size-desktop: 100px;
-$navbar-size-mobile: 80px;
+// Portfolio design tokens: warm paper, deep teal, berry accent and neutral text.
+$site-bg: #f9f7f0;
+$accent-color: #7c304d;
+$accent-color-secondary: #5f2038;
+$ui-active-color: #15594e;
+// Inactive navigation: 8.45:1 against the warm paper background.
+$ui-inactive-color: #3c4c48;
+$text-color-primary: #1d302c;
+$text-color-secondary: #46524e;
+$text-color-highlighted: #ffffff;
+$primary-border-color: #cbcfc4; // Decorative dividers.
+$control-border-color: #78867e; // Interactive control boundaries: 3.56:1 on paper.
+$highlight-color-primary: $ui-active-color;
+$highlight-color-secondary: #d6e7e0;
+$heading-font: 'EB Garamond', 'Lato', Georgia, serif;
+$spacing-xs: .5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xlg: 2.5rem;
+$spacing-xxlg: 3rem;
+$spacing-xxxlg: 4rem;
+$spacing-xxxxlg: 5rem;
+$navbar-size-desktop: 77px;
+$navbar-size-mobile: 77px;

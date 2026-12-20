@@ -1,55 +1,52 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Homepage (www.designerjoeytaylor.com/)
-//
-// Shows the header graphic, Joey's introduction, a card for each project, and
-// the "Let's Connect!" footer.
-//
-// To change the words or images, edit src/lib/homepageData.tsx (intro and
-// header graphic) or src/lib/projects.tsx (the projects). This file only
-// arranges them on the page.
-//
-// About the folder names: folders in brackets, like (routes) and (homepage),
-// only group files together. They don't appear in the web address, so this
-// file is the page at "/".
-// ─────────────────────────────────────────────────────────────────────────────
-
+// Homepage: clear positioning, a featured case study and a compact list of
+// selected work. Project content is maintained in src/lib/projects.tsx.
 import Footer from '@/app/components/Footer/Footer'
 import Project from '@/app/components/Project/Project'
-import { designer } from '@/lib/designerData'
+import Button from '@/app/components/Button/Button'
 import { homepageData } from '@/lib/homepageData'
-import Image from 'next/image'
+import { designer } from '@/lib/designerData'
 import styles from './homepage.module.scss'
 
 export default function Home() {
-  const pageData = homepageData
+  const selected = Object.entries(homepageData.projects).filter(([, project]) => project.visible)
+  const featured = selected.find(([, project]) => project.featured)
+  const otherProjects = selected.filter(([, project]) => !project.featured)
 
   return (
     <main className={styles.homepage}>
-      {/* The page's main heading. It's hidden on screen (the design doesn't
-          show one), but screen readers and search engines read it. */}
-      <h1 className='visually-hidden'>{designer.fullName}, UI/UX Designer</h1>
-
+      {/* A visible heading tells hiring teams what Joey does at a glance. */}
       <div className={styles.content}>
-        {/* Header: the illustration and the introduction paragraph. */}
-        <div className={styles.header}>
-          <div className={styles['header-image']}>
-            {/* priority loads this image first, since it's at the top. */}
-            <Image src={pageData.headerImage} alt={pageData.headerImageAlt} priority />
+        <section className={styles.hero}>
+          <div className={styles['hero-copy']}>
+            <p className={styles.eyebrow}>{designer.fullName} <span aria-hidden='true'>·</span> UX/UI designer</p>
+            <h1>Making complex experiences feel <em>simple.</em></h1>
+            <p className={styles.intro}>{homepageData.introduction}</p>
+            <div className={styles.actions}>
+              <Button href='#work' text='Explore my work' variant='primary' />
+              <Button href='/resume' text='View résumé' />
+            </div>
           </div>
-          <p className={styles.intro}>{pageData.introduction}</p>
-        </div>
+          <aside className={styles['focus-panel']} aria-label='Design strengths'>
+            <span className={styles['focus-rule']} aria-hidden='true' />
+            <h2>Design with the player in mind.</h2>
+            <p>Research, information architecture, responsive UI and interactive Figma prototypes.</p>
+            <p className={styles['location']}>Los Angeles, CA</p>
+          </aside>
+        </section>
 
-        {/* One card per project, in the order they're listed in
-            src/lib/projects.tsx. Projects with visible: false are skipped. */}
-        <div className={styles.projects}>
-          {Object.entries(pageData.projects)
-            .filter(([, project]) => project.visible)
-            .map(([slug, project]) => (
+        <section id='work' className={styles.work} aria-labelledby='work-heading'>
+          <div className={styles['section-heading']}>
+            <h2 id='work-heading'>Selected work</h2>
+            <p>From gaming and community tools to client websites and product journeys.</p>
+          </div>
+          {featured && <Project slug={featured[0]} project={featured[1]} />}
+          <div className={styles.projects}>
+            {otherProjects.map(([slug, project]) => (
               <Project project={project} slug={slug} key={slug} />
             ))}
-        </div>
+          </div>
+        </section>
       </div>
-
       <Footer />
     </main>
   )

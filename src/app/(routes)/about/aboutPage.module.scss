@@ -1,108 +1,16 @@
-// Styles for the About page (src/app/(routes)/about/page.tsx).
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// About page: portrait and professional narrative in a readable two-column layout.
 @import '@/styles/variables';
-
-.about-page {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xxlg;
-  padding: $spacing-sm;
-  @include for-lg-devices {
-    gap: $spacing-xxxxlg;
-    padding: $spacing-lg $spacing-xxxxlg;
-  }
-}
-
-.header {
-  display: flex;
-  gap: $spacing-lg;
-  flex-direction: column;
-  @include for-sm-devices {
-    gap: $spacing-xxlg;
-    flex-direction: row;
-  }
-}
-
-.col-1 {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: $spacing-xlg;
-  @include for-lg-devices {
-    width: 50%;
-  }
-}
-
-.col-2 {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  @include for-lg-devices {
-    width: 50%;
-  }
-}
-
-.btn-container {
-  display: flex;
-  justify-content: center;
-}
-
-.image-container {
-  aspect-ratio: 1 / 1;
-  width: 530px;
-  max-width: 100%;
-  height: auto;
-}
-
-.image {
-  max-width: 100%;
-  height: auto;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-lg;
-  @include for-lg-devices {
-    gap: $spacing-xlg;
-  }
-}
-
-.title {
-  border-bottom: 1px solid $primary-border-color;
-  @include for-lg-devices {
-    line-height: 105px;
-  }
-}
-
-// The bio paragraphs from designerData.tsx.
-.bio {
-  font-size: 20px;
-  line-height: 30px;
-  @include for-lg-devices {
-    font-size: 26px;
-    line-height: 36px;
-  }
-  p {
-    margin-bottom: $spacing-xlg;
-  }
-}
-
-.greeting {
-  display: flex;
-  justify-content: center;
-  font-family: $heading-font;
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 32px;
-  @include for-lg-devices {
-    font-size: 52px;
-    line-height: 62px;
-  }
-}
+.page { padding: 3rem 0 5rem; }
+.container { width: min(100% - 2.5rem, 1050px); margin: auto; display: grid; gap: 2rem; align-items: start; }
+.portrait { background: #e8e9e1; border-radius: 14px; overflow: hidden; max-width: 480px; }
+.portrait img { display: block; width: 100%; height: auto; }
+.description { display: grid; gap: 1.2rem; }
+.kicker { color: $ui-active-color; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.description h1 { font-size: clamp(3.5rem, 6vw, 5rem); line-height: .95; }
+.bio { color: $text-color-secondary; font-size: 1.07rem; line-height: 1.75; display: grid; gap: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.skills { border-top: 1px solid $primary-border-color; margin-top: .8rem; padding-top: 1.5rem; }
+.skills h2 { font-size: 2rem; }
+.skills ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
+.skills li { padding: .45rem .7rem; color: $ui-active-color; font-size: .86rem; background: #e3ece5; border-radius: 6px; }
+@media (min-width: 768px) { .container { width: min(100% - 5rem, 1050px); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3.5rem; } }

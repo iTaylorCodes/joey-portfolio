@@ -1,117 +1,18 @@
-// Styles for Navbar.tsx: the bar at the top of every page, and the phone menu.
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// Sticky, responsive portfolio navigation with visible current-page state.
 @import '@/styles/variables';
-
-// The bar itself. position: sticky keeps it at the top while scrolling.
-.navbar {
-  position: sticky;
-  top: 0;
-  display: flex;
-  gap: $spacing-lg;
-  justify-content: space-between;
-  align-items: center;
-  padding: $spacing-sm;
-  background-color: $site-bg;
-  z-index: 10;
-  @include for-xsm-devices {
-    padding-right: 0;
-  }
-  @include for-lg-devices {
-    padding: $spacing-md $spacing-xxxxlg;
-  }
+.header { position: sticky; top: 0; z-index: 20; background: $site-bg; border-bottom: 1px solid $primary-border-color; }
+.navbar { width: min(100% - 2.5rem, 1200px); margin: auto; min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 1.1rem; position: relative; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: $text-color-primary; min-width: 0; padding: 12px 0; }
+.designer-name { font-family: $heading-font; font-size: 1.85rem; font-weight: 400; line-height: 1; letter-spacing: -.025em; }
+.role { margin-top: 4px; color: $ui-active-color; font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.toggle { font: inherit; font-weight: 700; background: #fffdf9; border: 1px solid $control-border-color; border-radius: 7px; color: $text-color-primary; min-height: 44px; padding: 0 15px; cursor: pointer; }
+.links { display: none; position: absolute; list-style: none; gap: 0; top: 100%; left: 0; right: 0; background: $site-bg; margin: 0; padding: .65rem 0; border-bottom: 1px solid $primary-border-color; }
+.links.open { display: flex; flex-direction: column; }
+.links a { display: block; min-height: 44px; padding: .8rem .6rem; color: $ui-inactive-color; text-decoration: none; font-weight: 700; font-size: .97rem; }
+.links a:hover, .links .active { color: $ui-active-color; text-decoration: underline; text-underline-offset: .35rem; text-decoration-thickness: 2px; }
+@media (min-width: 768px) {
+  .navbar { width: min(100% - 5rem, 1200px); }
+  .toggle { display: none; }
+  .links, .links.open { position: static; display: flex; flex-direction: row; gap: 1.2rem; align-items: center; padding: 0; border: 0; }
 }
-
-// Joey's name on the left.
-.designer-name {
-  line-height: 48px;
-  @include for-lg-devices {
-    white-space: nowrap;
-    line-height: 3.25rem;
-  }
-  a {
-    color: $accent-color;
-    text-decoration: none;
-  }
-}
-
-// The row of links: hidden on small phones, shown from 576px wide.
-.nav-links {
-  display: none;
-  @include for-sm-devices {
-    display: flex;
-    gap: $spacing-md;
-    padding: 0;
-    margin: 0;
-  }
-  @include for-lg-devices {
-    gap: $spacing-xxxxlg;
-  }
-}
-
-.nav-link-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  list-style: none;
-}
-
-// Each menu link. Gray by default ($ui-inactive-color)...
-.nav-link {
-  color: $ui-inactive-color;
-  font-size: 1.25rem;
-  font-weight: 400;
-  text-decoration: none;
-  text-align: center;
-  @include for-lg-devices {
-    white-space: nowrap;
-    font-size: 1.75rem;
-  }
-}
-
-// ...and bold teal for the page being viewed.
-.active {
-  color: $ui-active-color;
-  font-weight: 700;
-}
-
-// The hamburger button: shown on small phones only.
-.side-nav-btn {
-  @include for-sm-devices {
-    display: none;
-  }
-}
-
-// The full-screen phone menu. It's flipped around (rotateY 180deg) with its
-// back hidden, so it's invisible until .open flips it to face the visitor.
-.side-nav {
-  position: absolute;
-  width: 100vw;
-  height: calc(100vh - $navbar-size-mobile);
-  top: $navbar-size-mobile;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  background-color: $site-bg;
-  transform: rotateY(180deg);
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  @include for-sm-devices {
-    display: none;
-  }
-}
-
-.open {
-  transform: rotateY(0deg);
-}
-
-.side-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-  padding: 0;
-  margin-top: 160px;
-}
+@media print { .header { display: none; } }

@@ -44,7 +44,7 @@ export default function ContactPage() {
               rel='noopener noreferrer'
               className={styles.value}
             >
-              {designer.contact.LinkedIn}
+              View LinkedIn profile
             </a>
           </div>
         )}
@@ -52,3 +52,4 @@ export default function ContactPage() {
     </main>
   )
 }
+

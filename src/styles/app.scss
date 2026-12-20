@@ -1,53 +1,15 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Site-wide styles
-//
-// Loaded once for the whole site, in src/app/layout.tsx. Styles that belong to
-// just one page or component live in the .module.scss file next to it.
-// ─────────────────────────────────────────────────────────────────────────────
-
-// Shared settings: screen sizes, colors and spacing, and fonts.
+// Global styles shared by portfolio pages. All content remains in normal
+// document flow; keyboard focus and reduced-motion preferences are respected.
 @import 'mixins';
 @import 'variables';
 @import 'typography';
-
-// Global styles
-html {
-  body {
-    margin: 0 auto;
-    background-color: lightgrey;
-    // While the phone menu is open (see Navbar.tsx): stop the page from
-    // scrolling and flip the page content away, so the menu shows instead.
-    &.side-nav-open {
-      overflow: hidden;
-      main {
-        transform: rotateY(180deg);
-      }
-    }
-    // Every page's content area: cream background, the flip animation used by
-    // the phone menu, and a minimum height that fills the screen below the navbar.
-    main {
-      background-color: $site-bg;
-      transition: transform 0.6s;
-      backface-visibility: hidden;
-      min-height: calc(100vh - $navbar-size-mobile - $spacing-lg);
-      @include for-lg-devices {
-        min-height: calc(100vh - $navbar-size-desktop - $spacing-xxxlg);
-      }
-    }
-  }
-}
-
-// Hides text on screen while keeping it readable by screen readers and search
-// engines. Used for page headings that the design doesn't show, such as the
-// homepage's <h1>.
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 90px; }
+body { margin: 0; background: $site-bg; color: $text-color-primary; font-family: 'Lato', Arial, sans-serif; }
+main { min-height: calc(100vh - $navbar-size-mobile); background: $site-bg; }
+a { color: $ui-active-color; }
+:focus-visible { outline: 3px solid #ad5d30; outline-offset: 4px; }
+img { max-width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { body, main { background: white; color: #17211d; } }
