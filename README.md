@@ -25,7 +25,7 @@ npm run dev
 
 ## Editing content
 
-The site's words, links and images are in `src/lib/`. See `CLAUDE.md` for
+The site's words, links and images are in `src/lib/`. See `AGENTS.md` for
 which file holds what, and for image size guidelines.
 
 ## Deploying
