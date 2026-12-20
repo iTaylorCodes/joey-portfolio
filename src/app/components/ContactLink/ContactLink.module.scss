@@ -1,3 +1,7 @@
+// Styles for ContactLink.tsx: one icon-and-label link in the homepage footer.
+// Colors and spacing ($names) come from src/styles/_variables.scss; the
+// @include for-…-devices blocks apply from that screen width up (see
+// src/styles/_mixins.scss).
 @import '@/styles/mixins';
 @import '@/styles/variables';
 

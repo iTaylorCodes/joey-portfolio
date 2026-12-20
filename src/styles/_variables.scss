@@ -1,17 +1,24 @@
-// Colors
-$site-bg: #fff7ef;
-$accent-color: #940f76;
-$accent-color-secondary: #5c0048;
-$ui-active-color: #015f5e;
-$ui-inactive-color: #9f9f9f;
-$text-color-primary: #000000;
-$text-color-secondary: #404040;
-$text-color-highlighted: #f4f4f4;
-$primary-border-color: #000000;
-$highlight-color-primary: $ui-active-color;
-$highlight-color-secondary: #97e0d391;
+// ─────────────────────────────────────────────────────────────────────────────
+// Design tokens: the site's colors, spacing and sizes
+//
+// Every style file uses these names (like $accent-color) instead of typing the
+// value, so changing a value here changes it across the whole site.
+// ─────────────────────────────────────────────────────────────────────────────
 
-// Spacing
+// Colors
+$site-bg: #fff7ef; // the cream page background
+$accent-color: #940f76; // magenta: Joey's name and the "Try Prototype" button
+$accent-color-secondary: #5c0048; // darker magenta: "Try Prototype" when focused
+$ui-active-color: #015f5e; // teal: the menu link for the page being viewed
+$ui-inactive-color: #9f9f9f; // gray: the other menu links
+$text-color-primary: #000000; // body text
+$text-color-secondary: #404040; // softer text
+$text-color-highlighted: #f4f4f4; // near-white text on dark buttons
+$primary-border-color: #000000; // button borders and divider lines
+$highlight-color-primary: $ui-active-color; // footer contact labels
+$highlight-color-secondary: #97e0d391; // light teal behind the footer icons
+
+// Spacing, used for padding and gaps (1rem is 16px)
 $spacing-xs: 0.5rem; // 8px
 $spacing-sm: 1rem; // 16px
 $spacing-md: 1.5rem; // 24px
@@ -21,6 +28,6 @@ $spacing-xxlg: 3rem; // 48px
 $spacing-xxxlg: 4rem; // 64px
 $spacing-xxxxlg: 5rem; // 80px
 
-// Sizing
+// Height of the navbar, used to position things just below it
 $navbar-size-desktop: 100px;
 $navbar-size-mobile: 80px;

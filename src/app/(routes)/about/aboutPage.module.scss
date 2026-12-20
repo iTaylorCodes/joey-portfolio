@@ -1,3 +1,7 @@
+// Styles for the About page (src/app/(routes)/about/page.tsx).
+// Colors and spacing ($names) come from src/styles/_variables.scss; the
+// @include for-…-devices blocks apply from that screen width up (see
+// src/styles/_mixins.scss).
 @import '@/styles/mixins';
 @import '@/styles/variables';
 
@@ -77,6 +81,7 @@
   }
 }
 
+// The bio paragraphs from designerData.tsx.
 .bio {
   font-size: 20px;
   line-height: 30px;

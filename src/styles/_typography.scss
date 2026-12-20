@@ -1,3 +1,12 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Typography: fonts and default heading sizes
+//
+// The headings and large text use ITC Garamond, loaded from the font files in
+// src/lib/assets/fonts/. Each @font-face block below connects one font file
+// to a weight (300 light, normal/400 book, 700 bold, 900 ultra) and a style
+// (normal or italic). The body text uses Lato, set up in src/app/layout.tsx.
+// ─────────────────────────────────────────────────────────────────────────────
+
 // Fonts
 /* Font face for ITC Garamond Std Book */
 @font-face {
@@ -71,7 +80,8 @@
     format('opentype');
 }
 
-// Default typography
+// Default sizes for headings. Each one is smaller on phones and grows on
+// screens 992px wide and up. Pages can override these in their own style files.
 
 h1 {
   margin: 0;

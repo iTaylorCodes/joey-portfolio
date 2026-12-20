@@ -1,3 +1,11 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Contact page content
+//
+// The title and the short paragraph at the top of the Contact page. The email
+// address and LinkedIn link are in `contact` in src/lib/designerData.tsx.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// The list of what this file must contain. You don't need to change it.
 export interface ContactPageData {
   title: string
   blurb: string
