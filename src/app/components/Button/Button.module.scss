@@ -1,44 +1,13 @@
-// Styles for the Button component (Button.tsx).
-// Colors and spacing come from src/styles/_variables.scss, so changing a color
-// there changes it everywhere it's used.
-@import '@/styles/mixins';
+// Accessible link styling for primary and secondary portfolio actions.
+// Styles for the Button component (Button.tsx). .primary is the filled berry
+// button; .outline is the light button with a border.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
-
-// Shared by every button: shape, size and text.
-.btn {
-  display: inline-block;
-  width: fit-content;
-  border: 2px solid $primary-border-color;
-  border-radius: 8px;
-  padding: $spacing-xs $spacing-sm;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none; // links are underlined by default; buttons aren't
-  cursor: pointer;
-  // Bigger padding and text on large screens (992px wide and up).
-  @include for-lg-devices {
-    padding: $spacing-md $spacing-xlg;
-    font-size: 24px;
-  }
-}
-
-// The default look: cream background with black text.
-.outline {
-  color: $text-color-primary;
-  background-color: $site-bg;
-  // When someone reaches the button with the Tab key, fill it with teal
-  // so they can see where they are.
-  &:focus-visible {
-    color: $text-color-highlighted;
-    background-color: $ui-active-color;
-  }
-}
-
-// The filled magenta look, used for "Try Prototype".
-.primary {
-  color: $text-color-highlighted;
-  background-color: $accent-color;
-  &:focus-visible {
-    background-color: $accent-color-secondary;
-  }
-}
+.btn { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 45px; gap: .45rem; border: 1px solid $control-border-color; border-radius: 8px; padding: .73rem 1.1rem; text-decoration: none; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+.outline { background: #fffdf9; color: $text-color-primary; }
+.outline:hover { background: #e6ede6; }
+.primary { color: $text-color-highlighted; background: $accent-color; border-color: $accent-color; }
+.primary:hover { background: $accent-color-secondary; border-color: $accent-color-secondary; }

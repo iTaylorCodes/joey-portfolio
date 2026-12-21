@@ -1,52 +1,12 @@
-// Styles for ContactLink.tsx: one icon-and-label link in the homepage footer.
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// Compact icon-and-label links in the footer.
+// Styles for ContactLink.tsx: the icon-and-label links in the footer.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
-
-.contact-link {
-  display: flex;
-  gap: $spacing-sm;
-  justify-content: center;
-  flex-wrap: wrap;
-  text-decoration: none;
-  @include for-xsm-devices {
-    gap: $spacing-xs;
-  }
-}
-
-.image-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: $highlight-color-secondary;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
-  @include for-lg-devices {
-    border-radius: 11px;
-    width: 88px;
-    height: 88px;
-  }
-}
-
-.image {
-  width: 28px;
-  height: 28px;
-  @include for-lg-devices {
-    width: 84px;
-    height: 84px;
-  }
-}
-
-.method-name {
-  display: flex;
-  align-items: center;
-  color: $highlight-color-primary;
-  font-size: 14px;
-  font-weight: 700;
-  @include for-lg-devices {
-    font-size: 28px;
-  }
-}
+.contact-link { display: flex; gap: .5rem; align-items: center; text-decoration: none; }
+.contact-link:hover .method-name { text-decoration: underline; }
+.image-container { display: grid; place-items: center; background: $highlight-color-secondary; border-radius: 8px; width: 36px; height: 36px; }
+.image { width: 28px; height: 28px; }
+.method-name { color: $highlight-color-primary; font-size: .95rem; font-weight: 700; }

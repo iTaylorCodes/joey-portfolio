@@ -14,24 +14,19 @@
 // site, so it doesn't need to be downloaded from Google when the site is built.
 import '@fontsource/eb-garamond/400.css'
 import '@fontsource/eb-garamond/400-italic.css'
+// Lato is installed locally so builds do not depend on a Google Fonts request.
+import '@fontsource/lato/400.css'
+import '@fontsource/lato/700.css'
 import '@/styles/app.scss'
 
 import Navbar from '@/app/components/Navbar/Navbar'
 import { designer } from '@/lib/designerData'
 import { homepageData } from '@/lib/homepageData'
 import type { Metadata } from 'next'
-import { Lato } from 'next/font/google'
-
-// The site's main font, Lato, downloaded from Google Fonts when the site is
-// built. Headings use EB Garamond instead (imported at the top of this file).
-const lato = Lato({
-  subsets: ['latin'],
-  weight: ['100', '300', '400', '700', '900'],
-})
 
 // The site's own address. Link previews need full addresses for images.
 const siteUrl = 'https://www.designerjoeytaylor.com'
-const description = `Portfolio for the UI/UX Designer, ${designer.fullName}.`
+const description = `Joey Taylor is a Los Angeles UX/UI designer focused on approachable digital experiences, gaming communities and complex information design.`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -58,10 +53,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // lang='en' tells browsers and screen readers the site is in English.
     <html lang='en'>
-      <body className={lato.className}>
+      <body>
         <Navbar />
         {children}
       </body>
     </html>
   )
 }
+

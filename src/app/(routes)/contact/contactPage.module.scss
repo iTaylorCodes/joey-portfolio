@@ -1,66 +1,16 @@
-// Styles for the Contact page (src/app/(routes)/contact/page.tsx).
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// Contact page: readable contact details and responsive layout.
+// Styles for the Contact page: src/app/(routes)/contact/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
-
-.contact-page {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xlg;
-  padding: $spacing-sm;
-  @include for-lg-devices {
-    gap: $spacing-xxxlg;
-    padding: $spacing-lg $spacing-xxxxlg;
-  }
-}
-
-.blurb {
-  font-size: 20px;
-  line-height: 30px;
-  @include for-lg-devices {
-    font-size: 50px;
-    line-height: 60px;
-  }
-}
-
-.contact-methods {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xlg;
-  @include for-lg-devices {
-    gap: $spacing-xxxlg;
-  }
-}
-
-.contact-method {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-  @include for-lg-devices {
-    gap: $spacing-lg;
-  }
-}
-
-// The "Email" and "LinkedIn" headings.
-.method {
-  font-family: $heading-font;
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 44px;
-  @include for-lg-devices {
-    font-size: 88px;
-    line-height: 92px;
-  }
-}
-
-.value {
-  width: fit-content;
-  font-size: 20px;
-  line-height: 30px;
-  @include for-lg-devices {
-    font-size: 50px;
-    line-height: 60px;
-  }
-}
+.contact-page { width: min(100% - 2.5rem, 1200px); margin: auto; display: grid; align-content: start; gap: 2rem; padding: 3rem 0 4rem; }
+.header { max-width: 680px; display: grid; gap: 1rem; }
+.title { font-size: clamp(3rem, 7vw, 5rem); line-height: 1.05; }
+.blurb { font-size: 1.15rem; line-height: 1.65; color: $text-color-secondary; }
+.contact-methods { display: grid; gap: 1rem; max-width: 680px; }
+.contact-method { border: 1px solid $primary-border-color; border-radius: 12px; padding: 1.5rem; display: grid; gap: .6rem; min-width: 0; }
+.method { font-size: 1.65rem; }
+.value { width: fit-content; max-width: 100%; overflow-wrap: anywhere; font-size: 1.1rem; line-height: 1.5; }
+@media (min-width: 768px) { .contact-page { width: min(100% - 5rem, 1200px); } }

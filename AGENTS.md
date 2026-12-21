@@ -38,7 +38,7 @@ Images are in `src/lib/assets/`:
 - `case-studies/`: the long case-study images (`.jpg`) shown on `/project/<key>`.
 - `icons/`: contact icons.
 
-Fonts: headings use EB Garamond (`$heading-font`, installed from npm as `@fontsource/eb-garamond`); body text uses Lato from Google Fonts. Both are loaded in `src/app/layout.tsx`. Don't add font files to the repo unless their license allows it.
+Fonts: headings use EB Garamond (`$heading-font`, installed from npm as `@fontsource/eb-garamond`); body text uses Lato (installed through `@fontsource/lato`). Both are loaded in `src/app/layout.tsx`. Don't add font files to the repo unless their license allows it.
 
 Styles are SCSS: shared ones in `src/styles/`, and each page or component has a
 `.module.scss` file next to it.
@@ -46,13 +46,13 @@ Styles are SCSS: shared ones in `src/styles/`, and each page or component has a
 ## Projects
 
 Each entry in `src/lib/projects.tsx` is one project card on the homepage, in
-the order listed. Its key (for example `gamer`) is the end of the project's web
+the order listed. The featured project is identified by `featured: true`. Its key (for example `gamer`) is the end of the project's web
 address (`/project/gamer`), so use lowercase letters and dashes only. The
 `name` shown on the card can be anything.
 
-- `caseStudyImage`: the project gets its own page at `/project/<key>` showing that image.
-- `externalCaseStudyLink`: the button opens that link instead (Harp uses a Google Doc), and no page is built.
-- Give every project one of the two.
+- Every visible project has a readable page at `/project/<key>` with structured sections, role, focus and outcome.
+- `caseStudyImage`: preserves an optional original long case-study image, with a full-resolution link.
+- `externalCaseStudyLink`: links to an optional original external case study (Harp uses a Google Doc).
 - `prototypeLink` (optional) adds a "Try Prototype" button on its page. `liveProjectLink` (optional) adds "View Live Project" to the card.
 - `visible: false` hides a project without deleting it.
 
@@ -62,7 +62,7 @@ GitHub Pages serves images exactly as they are, with no resizing, so add
 images at a sensible size:
 
 - Thumbnails and photos: about 2000 px wide at most, saved as `.webp` (quality around 85). Keep each one under about 300 KB.
-- Case-study images: save as high-quality `.jpg` at their full width (quality around 88), so the text stays readable. Keep each under about 10 MB. JPEG has no transparency, so fill transparent areas with the site background, `#fff7ef`.
+- Case-study images: save as high-quality `.jpg` at their full width (quality around 88), so the text stays readable. Keep each under about 10 MB. JPEG has no transparency, so fill transparent areas with the site background, `#f9f7f0`.
 
 To convert an image, use Pillow, for example:
 `python3 -c "from PIL import Image; im=Image.open('in.png'); im.thumbnail((2000, 20000)); im.save('out.webp', quality=85)"`
@@ -95,9 +95,10 @@ every push.
 
 - The bio in `src/lib/designerData.tsx` is HTML: each paragraph goes in `<p>…</p>`.
 - A new contact method needs an icon in `src/lib/assets/icons/` and an entry in `contactIcons` in `src/app/components/Footer/Footer.tsx`, or it won't appear in the footer.
-- The gray of the inactive menu links (`$ui-inactive-color`) is too light to meet accessibility contrast guidelines. It's Joey's design choice; mention it if he works on the navbar.
+- Navigation uses dark teal/neutral text and visible keyboard focus. Keep contrast and mobile menu behavior accessible.
 
 ## Rules
 
 - This repo is public. Never commit passwords, API keys, phone numbers or other private details.
 - Keep commits small, with a clear message about what changed on the site (for example "Update bio" or "Add Harp case study").
+

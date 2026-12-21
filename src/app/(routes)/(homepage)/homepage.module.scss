@@ -1,58 +1,44 @@
-// Styles for the homepage (src/app/(routes)/(homepage)/page.tsx).
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// Responsive homepage, with a strong text-first introduction and featured work.
+// Styles for the homepage: src/app/(routes)/(homepage)/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 
-.homepage {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xxlg;
+.homepage { display: flex; flex-direction: column; }
+.content { width: min(100% - 2.5rem, 1200px); margin: 0 auto; }
+.hero {
+  min-height: 390px;
+  padding: clamp(3.5rem, 8vw, 7.25rem) 0 3.5rem;
+  display: grid; gap: 2.5rem; align-items: end;
+  border-bottom: 1px solid $primary-border-color;
 }
+.hero-copy { display: grid; gap: 1.35rem; }
+.eyebrow { text-transform: uppercase; font-size: .78rem; letter-spacing: .14em; font-weight: 700; color: $ui-active-color; }
+.hero h1 { font-size: clamp(3.4rem, 7.4vw, 6.7rem); line-height: .94; letter-spacing: -.045em; max-width: 850px; }
+.hero h1 em { font-weight: 400; color: $accent-color; }
+.intro { color: $text-color-secondary; font-size: clamp(1.06rem, 1.5vw, 1.22rem); line-height: 1.75; max-width: 640px; }
+.actions { display: flex; gap: .85rem; flex-wrap: wrap; margin-top: .3rem; }
+.focus-panel { max-width: 340px; display: grid; gap: .85rem; padding: 1.5rem 0 0; align-self: end; }
+.focus-rule { width: 52px; border-top: 3px solid $accent-color; }
+.focus-panel h2 { font-size: 1.9rem; line-height: 1.06; }
+.focus-panel p { color: $text-color-secondary; line-height: 1.6; font-size: .98rem; }
+.focus-panel .location { color: $ui-active-color; font-size: .82rem; font-weight: 700; letter-spacing: .035em; }
+.work { padding: 4rem 0 5rem; display: grid; gap: 1.5rem; scroll-margin-top: 85px; }
+.section-heading { display: flex; flex-direction: column; gap: .4rem; justify-content: space-between; align-items: flex-start; }
+.section-heading h2 { font-size: clamp(2.25rem, 4.2vw, 3.4rem); line-height: 1.1; }
+.section-heading p { color: $text-color-secondary; line-height: 1.6; max-width: 360px; }
+.projects { display: grid; gap: 1.5rem; }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xxxxlg;
-  padding: $spacing-sm;
-  @include for-lg-devices {
-    gap: 10rem;
-    padding: $spacing-lg $spacing-xxxxlg;
-  }
+@media (min-width: 768px) {
+  .content { width: min(100% - 5rem, 1200px); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+  .section-heading { flex-direction: row; align-items: end; }
 }
-
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-md;
-}
-
-.header-image {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-}
-
-// The big introduction paragraph, in the heading font.
-.intro {
-  font-family: $heading-font;
-  font-size: 28px;
-  line-height: 32px;
-  font-weight: 400;
-  @include for-lg-devices {
-    font-size: 52px;
-    line-height: 62.4px;
-  }
-}
-
-.projects {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xxxxlg;
+@media (max-width: 480px) {
+  .hero { padding-top: 2.8rem; gap: 1.75rem; }
+  .hero h1 { font-size: clamp(3rem, 12vw, 3.8rem); }
+  .work { padding: 2.75rem 0 3.5rem; }
 }

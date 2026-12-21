@@ -1,57 +1,11 @@
+// Simple footer for getting in touch, using the existing public contact links.
 // Styles for Footer.tsx: the "Let's Connect!" strip at the bottom of the homepage.
-// Colors and spacing ($names) come from src/styles/_variables.scss; the
-// @include for-…-devices blocks apply from that screen width up (see
-// src/styles/_mixins.scss).
-@import '@/styles/mixins';
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
-
-.footer {
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
-  border-top: 1px solid $primary-border-color;
-  padding: $spacing-sm;
-  @include for-sm-devices {
-    gap: $spacing-lg;
-  }
-  @include for-md-devices {
-    gap: $spacing-xlg;
-  }
-  @include for-lg-devices {
-    padding: $spacing-lg $spacing-xxxxlg;
-    gap: $spacing-xxlg;
-  }
-  h2 {
-    font-family: $heading-font;
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 24px;
-    @include for-sm-devices {
-      font-size: 32px;
-      line-height: 36px;
-    }
-    @include for-md-devices {
-      font-size: 51px;
-      line-height: 55px;
-    }
-    @include for-lg-devices {
-      font-size: 70px;
-      line-height: 74px;
-    }
-  }
-}
-
-.icons {
-  display: flex;
-  gap: $spacing-md;
-  @include for-sm-devices {
-    gap: $spacing-lg;
-  }
-  @include for-md-devices {
-    gap: $spacing-xlg;
-  }
-  @include for-lg-devices {
-    gap: $spacing-xxlg;
-  }
-}
+.footer { width: min(100% - 2.5rem, 1200px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; border-top: 1px solid $primary-border-color; padding: 2rem 0 3rem; margin: auto; }
+.footer h2 { font-family: $heading-font; font-size: 2.2rem; line-height: 1.05; }
+.icons { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+@media (min-width: 768px) { .footer { width: min(100% - 5rem, 1200px); } }

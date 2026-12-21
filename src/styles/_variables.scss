@@ -1,40 +1,44 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Design tokens: the site's colors, spacing and sizes
+// Design tokens: the site's colors, fonts, spacing and sizes
 //
 // Every style file uses these names (like $accent-color) instead of typing the
 // value, so changing a value here changes it across the whole site.
+//
+// Contrast: the ratios below (like 8.45:1) measure how readable a color is on
+// the page background. Accessibility guidelines ask for at least 4.5:1 for
+// text and 3:1 for button and field outlines. If you change a color, check its
+// ratio with a contrast checker (for example webaim.org/resources/contrastchecker).
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Colors
-$site-bg: #fff7ef; // the cream page background
-$accent-color: #940f76; // magenta: Joey's name and the "Try Prototype" button
-$accent-color-secondary: #5c0048; // darker magenta: "Try Prototype" when focused
-$ui-active-color: #015f5e; // teal: the menu link for the page being viewed
-$ui-inactive-color: #9f9f9f; // gray: the other menu links
-$text-color-primary: #000000; // body text
-$text-color-secondary: #404040; // softer text
-$text-color-highlighted: #f4f4f4; // near-white text on dark buttons
-$primary-border-color: #000000; // button borders and divider lines
+// Colors: warm paper, deep teal, berry accent and neutral text.
+$site-bg: #f9f7f0; // the warm paper page background
+$accent-color: #7c304d; // berry: main buttons and the italic "simple."
+$accent-color-secondary: #5f2038; // darker berry: main buttons on hover
+$ui-active-color: #15594e; // teal: links, and the menu link for the current page
+// The other menu links: 8.45:1 against the paper background.
+$ui-inactive-color: #3c4c48;
+$text-color-primary: #1d302c; // body text and headings
+$text-color-secondary: #46524e; // softer text, such as descriptions
+$text-color-highlighted: #ffffff; // white text on the berry buttons
+$primary-border-color: #cbcfc4; // Decorative dividers.
+$control-border-color: #78867e; // Interactive control boundaries: 3.56:1 on paper.
 $highlight-color-primary: $ui-active-color; // footer contact labels
-$highlight-color-secondary: #97e0d391; // light teal behind the footer icons
+$highlight-color-secondary: #d6e7e0; // light teal behind the footer icons
 
-// Fonts
-// The heading font: EB Garamond, a free Garamond from Google Fonts. It's
-// installed with the site (the @fontsource/eb-garamond package, loaded in
-// src/app/layout.tsx). Garamond, Georgia and serif are fallbacks while it loads.
-// The body text font, Lato, is also set up in src/app/layout.tsx.
-$heading-font: 'EB Garamond', Garamond, Georgia, serif;
+// The heading font, EB Garamond. Lato, Georgia and serif are fallbacks used
+// only while it loads. Body text uses Lato (set in app.scss). Both fonts are
+// loaded in src/app/layout.tsx.
+$heading-font: 'EB Garamond', 'Lato', Georgia, serif;
 
-// Spacing, used for padding and gaps (1rem is 16px)
-$spacing-xs: 0.5rem; // 8px
-$spacing-sm: 1rem; // 16px
-$spacing-md: 1.5rem; // 24px
-$spacing-lg: 2rem; // 32px
-$spacing-xlg: 2.5rem; // 40px
-$spacing-xxlg: 3rem; // 48px
-$spacing-xxxlg: 4rem; // 64px
-$spacing-xxxxlg: 5rem; // 80px
-
-// Height of the navbar, used to position things just below it
-$navbar-size-desktop: 100px;
-$navbar-size-mobile: 80px;
+// Spacing, used for padding and gaps (1rem is 16px).
+$spacing-xs: .5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xlg: 2.5rem;
+$spacing-xxlg: 3rem;
+$spacing-xxxlg: 4rem;
+$spacing-xxxxlg: 5rem;
+// Height of the navbar, used to size pages below it.
+$navbar-size-desktop: 77px;
+$navbar-size-mobile: 77px;

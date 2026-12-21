@@ -16,7 +16,8 @@ export interface AboutPageData {
 
 export const aboutPageData: AboutPageData = {
   // ${designer.firstName} fills in Joey's first name.
-  title: `Hello! I'm ${designer.firstName}.`,
+  title: `Hello, I’m ${designer.firstName}.`,
   // Shown at the bottom of the page, after the bio.
-  greeting: `Thanks for checking me out!`,
+  greeting: `Let’s build something useful together.`,
 }
+
