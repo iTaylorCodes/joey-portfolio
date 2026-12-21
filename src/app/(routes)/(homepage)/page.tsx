@@ -18,6 +18,8 @@
 // Folders in brackets, like (routes) and (homepage), only group files. They
 // don't appear in the web address, so this file is the page at "/".
 // ─────────────────────────────────────────────────────────────────────────────
+import Image from 'next/image'
+import homepageCharacter from '@/lib/assets/images/graphic1.png'
 import Footer from '@/app/components/Footer/Footer'
 import Project from '@/app/components/Project/Project'
 import Button from '@/app/components/Button/Button'
@@ -49,6 +51,12 @@ export default function Home() {
               <Button href='/resume' text='View résumé' />
             </div>
           </div>
+          <Image
+            className={styles['hero-character']}
+            src={homepageCharacter}
+            alt=''
+            priority
+          />
           {/* The side panel. On phones it moves below the introduction. */}
           <aside className={styles['focus-panel']} aria-label='Design strengths'>
             <span className={styles['focus-rule']} aria-hidden='true' />
