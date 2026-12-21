@@ -4,7 +4,7 @@ Instructions for AI coding assistants (Claude, ChatGPT/Codex and others)
 working on this repo. `CLAUDE.md` points here, so every assistant reads the
 same file: edit this one, not `CLAUDE.md`.
 
-This repo is the portfolio site for Joey Taylor, a UI/UX designer, live at
+This repo is the portfolio site for Joey Taylor, a UX/UI designer, live at
 https://www.designerjoeytaylor.com. Joey updates it with AI assistants. Anything
 pushed to `main` goes live automatically about a minute later, so treat
 every push to `main` as publishing.
@@ -93,6 +93,7 @@ every push.
 
 ## Things to know
 
+- Joey's title is written **UX/UI** everywhere ("UX/UI designer"), never "UI/UX". Keep new text, page titles and the résumé consistent with that. The `uiux` in his email address and LinkedIn link is part of those addresses; leave it as is.
 - The bio in `src/lib/designerData.tsx` is HTML: each paragraph goes in `<p>…</p>`.
 - A new contact method needs an icon in `src/lib/assets/icons/` and an entry in `contactIcons` in `src/app/components/Footer/Footer.tsx`, or it won't appear in the footer.
 - Navigation uses dark teal/neutral text and visible keyboard focus. Keep contrast and mobile menu behavior accessible.

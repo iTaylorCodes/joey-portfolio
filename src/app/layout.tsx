@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     // The browser tab title on the homepage.
-    default: `${designer.fullName} | UI/UX Designer`,
+    default: `${designer.fullName} | UX/UI Designer`,
     // On other pages, the page's own title goes where %s is,
     // for example "About | Joey Taylor".
     template: `%s | ${designer.fullName}`,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: designer.fullName,
-    title: `${designer.fullName} | UI/UX Designer`,
+    title: `${designer.fullName} | UX/UI Designer`,
     description,
     // The picture in the preview card. It's set in src/lib/homepageData.tsx.
     images: [

@@ -23,7 +23,7 @@ export const designer: User = {
   lastName: 'Taylor',
   fullName: 'Joey Taylor',
   image: joey,
-  // Shown in the homepage introduction ("a UI/UX designer based in …").
+  // Shown in the homepage introduction ("a UX/UI designer based in …").
   location: 'Los Angeles',
   // The bio on the About page. Each paragraph goes between <p> and </p>.
   // To add a paragraph, add another <p>…</p>.

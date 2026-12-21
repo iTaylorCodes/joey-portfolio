@@ -1,6 +1,6 @@
-# UI/UX Designer Portfolio Site
+# UX/UI Designer Portfolio Site
 
-The portfolio site for the UI/UX designer Joey Taylor.
+The portfolio site for the UX/UI designer Joey Taylor.
 
 **Live at https://www.designerjoeytaylor.com**
 
