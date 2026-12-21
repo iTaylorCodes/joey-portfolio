@@ -1,4 +1,10 @@
 // Accessible link styling for primary and secondary portfolio actions.
+// Styles for the Button component (Button.tsx). .primary is the filled berry
+// button; .outline is the light button with a border.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .btn { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 45px; gap: .45rem; border: 1px solid $control-border-color; border-radius: 8px; padding: .73rem 1.1rem; text-decoration: none; font-size: .92rem; font-weight: 700; line-height: 1.35; }
 .outline { background: #fffdf9; color: $text-color-primary; }

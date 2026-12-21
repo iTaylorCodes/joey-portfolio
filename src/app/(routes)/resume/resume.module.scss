@@ -1,4 +1,9 @@
 // Online résumé. Print media produces a clean one-page US-letter résumé with
+// Styles for the résumé page: src/app/(routes)/resume/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 // selectable text and no nav or action controls.
 @import '@/styles/variables';
 .page { padding: 2.5rem 0 4rem; }

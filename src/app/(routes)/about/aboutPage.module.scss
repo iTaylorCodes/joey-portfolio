@@ -1,4 +1,9 @@
 // About page: portrait and professional narrative in a readable two-column layout.
+// Styles for the About page: src/app/(routes)/about/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .page { padding: 3rem 0 5rem; }
 .container { width: min(100% - 2.5rem, 1050px); margin: auto; display: grid; gap: 2rem; align-items: start; }

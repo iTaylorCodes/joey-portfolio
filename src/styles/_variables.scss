@@ -1,18 +1,36 @@
-// Portfolio design tokens: warm paper, deep teal, berry accent and neutral text.
-$site-bg: #f9f7f0;
-$accent-color: #7c304d;
-$accent-color-secondary: #5f2038;
-$ui-active-color: #15594e;
-// Inactive navigation: 8.45:1 against the warm paper background.
+// ─────────────────────────────────────────────────────────────────────────────
+// Design tokens: the site's colors, fonts, spacing and sizes
+//
+// Every style file uses these names (like $accent-color) instead of typing the
+// value, so changing a value here changes it across the whole site.
+//
+// Contrast: the ratios below (like 8.45:1) measure how readable a color is on
+// the page background. Accessibility guidelines ask for at least 4.5:1 for
+// text and 3:1 for button and field outlines. If you change a color, check its
+// ratio with a contrast checker (for example webaim.org/resources/contrastchecker).
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Colors: warm paper, deep teal, berry accent and neutral text.
+$site-bg: #f9f7f0; // the warm paper page background
+$accent-color: #7c304d; // berry: main buttons and the italic "simple."
+$accent-color-secondary: #5f2038; // darker berry: main buttons on hover
+$ui-active-color: #15594e; // teal: links, and the menu link for the current page
+// The other menu links: 8.45:1 against the paper background.
 $ui-inactive-color: #3c4c48;
-$text-color-primary: #1d302c;
-$text-color-secondary: #46524e;
-$text-color-highlighted: #ffffff;
+$text-color-primary: #1d302c; // body text and headings
+$text-color-secondary: #46524e; // softer text, such as descriptions
+$text-color-highlighted: #ffffff; // white text on the berry buttons
 $primary-border-color: #cbcfc4; // Decorative dividers.
 $control-border-color: #78867e; // Interactive control boundaries: 3.56:1 on paper.
-$highlight-color-primary: $ui-active-color;
-$highlight-color-secondary: #d6e7e0;
+$highlight-color-primary: $ui-active-color; // footer contact labels
+$highlight-color-secondary: #d6e7e0; // light teal behind the footer icons
+
+// The heading font, EB Garamond. Lato, Georgia and serif are fallbacks used
+// only while it loads. Body text uses Lato (set in app.scss). Both fonts are
+// loaded in src/app/layout.tsx.
 $heading-font: 'EB Garamond', 'Lato', Georgia, serif;
+
+// Spacing, used for padding and gaps (1rem is 16px).
 $spacing-xs: .5rem;
 $spacing-sm: 1rem;
 $spacing-md: 1.5rem;
@@ -21,5 +39,6 @@ $spacing-xlg: 2.5rem;
 $spacing-xxlg: 3rem;
 $spacing-xxxlg: 4rem;
 $spacing-xxxxlg: 5rem;
+// Height of the navbar, used to size pages below it.
 $navbar-size-desktop: 77px;
 $navbar-size-mobile: 77px;

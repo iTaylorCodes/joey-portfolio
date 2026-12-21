@@ -1,4 +1,10 @@
 // Sticky, responsive portfolio navigation with visible current-page state.
+// Styles for Navbar.tsx. Below 768px wide the links fold into the Menu
+// dropdown; from 768px they show in a row and the Menu button hides.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .header { position: sticky; top: 0; z-index: 20; background: $site-bg; border-bottom: 1px solid $primary-border-color; }
 .navbar { width: min(100% - 2.5rem, 1200px); margin: auto; min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 1.1rem; position: relative; }

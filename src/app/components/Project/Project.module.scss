@@ -1,4 +1,10 @@
 // Project cards: warm neutral canvas, restrained borders and responsive imagery.
+// Styles for Project.tsx: the project cards. .featured is the big card at the
+// top of "Selected work".
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .project { background: #fffdf9; border: 1px solid #d8d6cc; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
 .imageLink { display: block; overflow: hidden; background: #e5e8e3; aspect-ratio: 16 / 10; }

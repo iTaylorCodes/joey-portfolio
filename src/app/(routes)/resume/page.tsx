@@ -1,19 +1,39 @@
-// Readable online résumé with a printer-friendly layout and downloadable PDF.
+// ─────────────────────────────────────────────────────────────────────────────
+// Résumé page (www.designerjoeytaylor.com/resume)
+//
+// The web version of Joey's résumé, plus a button to download the PDF version.
+//
+// Where the content comes from:
+//   - The résumé text: src/lib/resumeData.ts
+//   - Name and email: src/lib/designerData.tsx
+//   - "UX/UI Designer", "Los Angeles, CA" and the website link are written
+//     directly in this file, below.
+//   - The PDF: public/Joey-Taylor-UX-UI-Resume.pdf. It's a separate file that
+//     doesn't update itself. See the note at the top of resumeData.ts.
+//
+// When printed, the page's styles (resume.module.scss) hide the menu and
+// buttons so only the résumé itself prints.
+// ─────────────────────────────────────────────────────────────────────────────
 import Button from '@/app/components/Button/Button'
 import { designer } from '@/lib/designerData'
 import { resume } from '@/lib/resumeData'
 import styles from './resume.module.scss'
 
+// The browser tab title for this page: "Résumé | Joey Taylor".
 export const metadata = { title: 'Résumé' }
 
 export default function ResumePage() {
   return (
     <main className={styles.page}>
       <div className={styles.wrap}>
+        {/* The buttons above the résumé. Files in public/ are served from the
+            site's root, so public/Joey-Taylor-UX-UI-Resume.pdf is at
+            /Joey-Taylor-UX-UI-Resume.pdf. */}
         <div className={styles.toolbar}>
           <Button href='/Joey-Taylor-UX-UI-Resume.pdf' text='Download résumé PDF' variant='primary' newTab />
           <Button href='/#work' text='View portfolio' />
         </div>
+        {/* The résumé itself, laid out like a sheet of paper. */}
         <article className={styles.paper} aria-label='Joey Taylor résumé'>
           <header className={styles.header}>
             <h1>{designer.fullName}</h1>

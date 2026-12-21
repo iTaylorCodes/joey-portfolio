@@ -1,4 +1,9 @@
 // Contact page: readable contact details and responsive layout.
+// Styles for the Contact page: src/app/(routes)/contact/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .contact-page { width: min(100% - 2.5rem, 1200px); margin: auto; display: grid; align-content: start; gap: 2rem; padding: 3rem 0 4rem; }
 .header { max-width: 680px; display: grid; gap: 1rem; }

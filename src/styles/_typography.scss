@@ -1,4 +1,11 @@
-// Responsive typography defaults. Page-level styles may refine this scale.
+// ─────────────────────────────────────────────────────────────────────────────
+// Typography: default heading sizes
+//
+// Headings use EB Garamond ($heading-font). Each size uses clamp(smallest,
+// preferred, largest): headings grow with the screen width (vw) but never go
+// below the first size or above the last. Pages can override these in their
+// own style files.
+// ─────────────────────────────────────────────────────────────────────────────
 h1, h2, h3 { margin: 0; font-family: $heading-font; font-weight: 400; }
 h1 { font-size: clamp(2.85rem, 6vw, 4.75rem); line-height: 1; }
 h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.1; }

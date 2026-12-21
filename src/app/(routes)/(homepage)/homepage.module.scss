@@ -1,4 +1,9 @@
 // Responsive homepage, with a strong text-first introduction and featured work.
+// Styles for the homepage: src/app/(routes)/(homepage)/page.tsx.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 
 .homepage { display: flex; flex-direction: column; }

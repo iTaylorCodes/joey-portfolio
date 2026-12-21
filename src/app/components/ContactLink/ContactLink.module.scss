@@ -1,4 +1,9 @@
 // Compact icon-and-label links in the footer.
+// Styles for ContactLink.tsx: the icon-and-label links in the footer.
+// Colors, fonts and spacing ($names) come from src/styles/_variables.scss.
+// @media (min-width: 768px) { … } blocks apply only on screens at least that
+// wide; everything else applies to phones first. Each rule is on one line:
+// the class name, then its settings between { and }.
 @import '@/styles/variables';
 .contact-link { display: flex; gap: .5rem; align-items: center; text-decoration: none; }
 .contact-link:hover .method-name { text-decoration: underline; }

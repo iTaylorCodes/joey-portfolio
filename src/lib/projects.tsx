@@ -1,8 +1,69 @@
-// Project content, in homepage display order. Each project has a readable case
-// study; original image-based studies and external documents remain available.
+// ─────────────────────────────────────────────────────────────────────────────
+// Projects
+//
+// Every project in the portfolio. Each one gets:
+//   - a card in "Selected work" on the homepage, in the order listed here
+//   - its own written case-study page at /project/<key>
+//
+// Each project starts with a short key in quotes, for example
+// 'wowhead-reimagined':. The key is the end of the project's web address, so use
+// lowercase letters and dashes only, with no spaces, and give every project a
+// different key.
+//
+// What each project can have (a full checklist is in src/types/project.tsx):
+//   name             The project's name, shown on its card and as the page title.
+//   images           The card's thumbnail, imported at the top of this file, in
+//                    brackets: [gamer]. It's also the large picture at the top of
+//                    the case-study page.
+//   type             A short label above the name, for example 'Design sprint'.
+//   description      One or two sentences, on the card and under the page title.
+//   role, focus,     The three facts shown in a row near the top of the case-study
+//   outcome          page: what Joey did, what the work concentrated on, and what
+//                    came out of it.
+//   sections         The written case study, in order. See "Sections" below.
+//   featured         true makes this the large card at the top of "Selected work"
+//                    (only one project should have it). Everything else gets a
+//                    regular card.
+//   prototypeLink    (optional) A link to a clickable prototype (Figma, or a page
+//                    in public/). Adds a button on the case-study page, and on
+//                    the card too for the featured project.
+//   prototypeLabel   (optional) The words on that button. Without it, the button
+//                    says "Try interactive prototype".
+//   figmaLink        (optional) A link to a Figma file. Adds an
+//                    "Open Figma exploration" button on the case-study page.
+//   caseStudyImage   (optional) The original long case-study image, imported at
+//                    the top of this file. It's kept at the bottom of the
+//                    case-study page, under "View original full case study".
+//   externalCaseStudyLink  (optional) A case study that lives somewhere else, like
+//                    Harp's Google Doc. Adds an "Original case study" button.
+//   liveProjectLink  (optional) A link to the finished website or app.
+//   visible          true shows the project. false hides its card and its page
+//                    without deleting anything.
+//
+// Sections: each section is one block of the case study, with
+//   heading          The section title.
+//   paragraphs       One or more paragraphs, each in its own quotes:
+//                    ['First paragraph.', 'Second paragraph.']
+//   points           (optional) A bulleted list, written the same way.
+//   image            (optional) A picture beside the text, imported at the top.
+//   imageAlt         (optional, but add it with every image) A description of the
+//                    picture for people using screen readers.
+//   caption          (optional) A short line shown under the picture.
+//
+// To add a project:
+//   1. Put its thumbnail in src/lib/assets/images/ (about 2000 px wide, .webp).
+//      Put any section pictures there too.
+//   2. Import them at the top of this file, like the lines below.
+//   3. Copy a whole project below (from its key to its closing },), paste it
+//      where you want it in the list, and change the details.
+//   4. If it should appear on the résumé too, add it to src/lib/resumeData.ts.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// The original long case-study images, kept at the bottom of each case-study page.
 import gamerCaseStudy from '@/lib/assets/case-studies/gamer.jpg'
 import savrCaseStudy from '@/lib/assets/case-studies/savr.jpg'
 import trellisedCaseStudy from '@/lib/assets/case-studies/trellised.jpg'
+// Card thumbnails and section pictures.
 import gamer from '@/lib/assets/images/gamer.webp'
 import harp from '@/lib/assets/images/harp.webp'
 import savr from '@/lib/assets/images/savr.webp'
@@ -12,9 +73,12 @@ import wowheadSearch from '@/lib/assets/images/wowhead-search.webp'
 import wowheadGuide from '@/lib/assets/images/wowhead-saved.webp'
 import wowheadProfile from '@/lib/assets/images/wowhead-profile.webp'
 import wowheadMobile from '@/lib/assets/images/wowhead-mobile.webp'
+// The checklist of what a project can contain (see src/types/project.tsx).
 import { Projects } from '@/types/project'
 
 export const projects: Projects = {
+  // The featured project: the big card at the top of "Selected work". Its
+  // prototype is the page in public/wowhead-prototype/, hosted with this site.
   'wowhead-reimagined': {
     name: 'Wowhead Reimagined',
     images: [wowhead],
