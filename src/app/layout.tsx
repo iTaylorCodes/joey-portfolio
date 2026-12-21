@@ -45,7 +45,15 @@ export const metadata: Metadata = {
     siteName: designer.fullName,
     title: `${designer.fullName} | UI/UX Designer`,
     description,
-    images: [{ url: homepageData.headerImage.src, alt: homepageData.headerImageAlt }],
+    // The picture in the preview card. It's set in src/lib/homepageData.tsx.
+    images: [
+      {
+        url: homepageData.shareImage.src,
+        width: homepageData.shareImage.width,
+        height: homepageData.shareImage.height,
+        alt: homepageData.shareImageAlt,
+      },
+    ],
   },
 }
 
